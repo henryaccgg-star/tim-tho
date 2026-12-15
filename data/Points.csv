@@ -1,0 +1,19 @@
+id,nhom,tieu_de_cong_khai,dia_chi_khu_vuc,lat,lng,thoi_gian,trang_thai,so_luong,ghi_chu_cong_khai,cong_khai
+P01,TAM_LAC,Tâm lạc: Công viên Võ Thị Sáu,"Đường Thanh Nhàn, Hai Bà Trưng",21.004525,105.856167,2026-12-13 11:00,Đang tìm,1,Vị trí lạc theo ghim gia đình; đã hỏi bảo vệ & camera cổng,TRUE
+P02,TRUC_RA,Điểm rà 05:01 – 45 Trường Chinh,"Trường Chinh, Đống Đa/Thanh Xuân",21.002285,105.833027,2026-12-15 05:01,Đã đi qua,1,Rà tuyến sáng sớm hướng từ Hà Đông sang Thanh Nhàn,TRUE
+P03,TRUC_RA,Điểm rà 05:09 – 18 Tam Trinh,"Tam Trinh, Hoàng Mai",20.992175,105.862388,2026-12-15 05:09,Đã đi qua,1,Rà đường sáng sớm dọc Tam Trinh,TRUE
+P04,TRUC_RA,Khu vực đầu Lĩnh Nam / Chùa Hưng Ký,"Lĩnh Nam, Hoàng Mai",20.9896,105.8647,2026-12-15 05:14,Đã đi qua,1,Đã kiểm tra khu vực ngõ Chùa Hưng Ký & cột điện,TRUE
+P05,TRUC_RA,Khu vực Ngõ 2/68 Lĩnh Nam,"Lĩnh Nam, Hoàng Mai",20.9872,105.8675,2026-12-15 05:16,Đã đi qua,1,Rà dọc trục Lĩnh Nam sáng 15/12,TRUE
+P06,TRUC_RA,Khu vực Ngõ 383 Tam Trinh / Đền Lừ,"Khu Đền Lừ, Tam Trinh",20.9856,105.8594,2026-12-15 05:19,Đã đi qua,1,Hỏi cô lao công & hàng quán mở sớm quanh Đền Lừ,TRUE
+P07,TRUC_RA,Khu vực 400 Lĩnh Nam,"Lĩnh Nam, Hoàng Mai",20.9785,105.8762,2026-12-15 05:28,Đã đi qua,1,Rà xe máy chậm dọc vỉa hè hỏi người đi sớm,TRUE
+P08,TRUC_RA,Khu vực 169 Lĩnh Nam,"Lĩnh Nam, Hoàng Mai",20.9848,105.8705,2026-12-15 05:32,Đã đi qua,1,Trục Lĩnh Nam,TRUE
+P09,TRUC_RA,Cụm 263 Thanh Nhàn,"Đường Thanh Nhàn, Hai Bà Trưng",21.002933,105.852819,2026-12-15 05:45,Đã rà & ghim Ads,1,"Sát CV Võ Thị Sáu, vùng trọng điểm tìm kiếm",TRUE
+P10,DIEM_BAN,Cơ sở thú cưng – 98 Kim Ngưu,"Kim Ngưu, Hai Bà Trưng",21.0038,105.8612,2026-12-16,Kế hoạch gửi tờ rơi,1,Điểm bán vỉa hè sát Thanh Nhàn; gửi tờ rơi & dặn chuộc,TRUE
+P11,DIEM_BAN,Khu vực cơ sở thú cưng đã liên hệ (Hồng Mai),"Khu vực phố Hồng Mai, Hai Bà Trưng",20.9998,105.8518,2026-12-16,Đã rà khu vực,1,Đã rà soát khu vực tuyến phố,TRUE
+P12,DIEM_BAN,Điểm thú cưng vỉa hè – 244 Giải Phóng,Gần nút Trường Chinh – Giải Phóng,20.9965,105.8412,2026-12-16,Cần rà,1,Nằm ngay trục di chuyển sáng sớm của gia đình,TRUE
+P13,CHO_PHIEN,Phiên chợ Đền Lừ (2–7–12–17–22–27 ÂL),"Khu vực Hồ Đền Lừ, Hoàng Mai",20.984988,105.855031,Lịch Âm 06:00–12:00,Đón phiên 20/12 (12/11 ÂL),1,Chợ họp định kỳ theo lịch Âm (6h–12h),TRUE
+P14,CHO_PHIEN,Chợ Mơ mới (2–7–12–17–22–27 ÂL),Bờ sông Kim Ngưu / Minh Khai,20.996903,105.850586,Lịch Âm,Đón phiên 20/12 (12/11 ÂL),1,Theo dõi cùng lịch phiên với chợ Đền Lừ,TRUE
+P15,CHO_PHIEN,Phiên chợ Bưởi (4–9–14–19–24–29 ÂL),Đầu Hoàng Quốc Việt – Hoàng Hoa Thám,21.048188,105.806608,Lịch Âm,Đón phiên 17/12 (09/11 ÂL),1,Tiện kiểm tra gần trục Cầu Giấy,TRUE
+P16,CHO_PHIEN,Chợ chó mèo 365 Hà Đông (5–10–15... ÂL),"Mặt phố Bà Triệu, sau chợ Hà Đông cũ",20.9702,105.7778,Lịch Âm 07:00–11:30,Đón phiên 18/12 (10/11 ÂL),1,Điểm tập trung mua chuộc lớn khu Hà Đông,TRUE
+P17,DIEM_BAN,"Điểm thú cưng đầu tuyến – 142 Ngô Quyền, Hà Đông","Ngô Quyền, Hà Đông",20.9754,105.7685,2026-12-16,Cần rà,1,Đầu tuyến cần rà khu vực Hà Đông,TRUE
+P18,DIEM_BAN,Điểm thú cưng đầu tuyến – Khu Hữu Hưng,"Hữu Hưng, Nam Từ Liêm / Hà Đông",20.9885,105.7538,2026-12-16,Cần rà,1,Điểm thu mua chó mèo cảnh cần kiểm tra định kỳ,TRUE
