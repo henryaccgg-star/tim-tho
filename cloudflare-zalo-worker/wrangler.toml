@@ -1,0 +1,24 @@
+name = "tim-tho-zalo-bot"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+
+[vars]
+AUTO_REPLY_ENABLED = "true"
+OWNER_HOTLINE_DISPLAY = "0348 260 064"
+
+# ==============================================================================
+# CÁC BIẾN BÍ MẬT (SECRETS) CẦN NẠP TRƯỚC KHI DEPLOY
+# KHÔNG điền trực tiếp vào file này. Hãy chạy từng lệnh sau và dán giá trị:
+#
+# 1. ZALO_WEBHOOK_SECRET: Chuỗi bí mật tự tạo (8-256 ký tự, dùng khi đăng ký setWebhook)
+#    npx wrangler secret put ZALO_WEBHOOK_SECRET
+#
+# 2. COMMUNITY_ZALO_BOT_TOKEN: Token của Zalo Bot Cộng Đồng (từ bot.zaloplatforms.com)
+#    npx wrangler secret put COMMUNITY_ZALO_BOT_TOKEN
+#
+# 3. APPS_SCRIPT_WEBAPP_URL: URL Web App Google Apps Script (Code.gs) đã deploy
+#    npx wrangler secret put APPS_SCRIPT_WEBAPP_URL
+#
+# 4. WORKER_FORWARD_SECRET: Khóa bí mật chia sẻ giữa Worker và Google Apps Script (Code.gs)
+#    npx wrangler secret put WORKER_FORWARD_SECRET
+# ==============================================================================

@@ -1,0 +1,13 @@
+{
+  "name": "tim-tho-zalo-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test worker.test.mjs",
+    "deploy": "npx wrangler deploy",
+    "webhook:set": "node scripts/set-webhook.mjs set",
+    "webhook:info": "node scripts/set-webhook.mjs info",
+    "webhook:test": "node scripts/set-webhook.mjs test",
+    "webhook:delete": "node scripts/set-webhook.mjs delete"
+  }
+}

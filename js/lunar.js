@@ -135,6 +135,8 @@
       hours: "06:30 – 12:00",
       note: "Đầu Hoàng Quốc Việt – Hoàng Hoa Thám",
       area: "Cầu Giấy – Ba Đình",
+      image: "./assets/images/markets/cho-buoi.jpg",
+      imageAlt: "Không gian chợ phiên cây cảnh & thú cưng dọc phố Hoàng Hoa Thám – Chợ Bưởi",
       meetingTip: "Để ý các sạp bán chó cảnh dọc đầu Hoàng Quốc Việt & cổng Chợ Bưởi.",
       lat: 21.048188,
       lng: 105.806608,
@@ -148,6 +150,8 @@
       hours: "07:00 – 11:30",
       note: "Sau chợ Hà Đông cũ, mặt phố Bà Triệu",
       area: "Hà Đông",
+      image: "./assets/images/markets/cho-ha-dong.jpg",
+      imageAlt: "Khu họp chợ thú cưng sáng sớm mặt phố Bà Triệu – Hà Đông",
       meetingTip: "Đi quanh dãy lồng thú cưng mặt phố Bà Triệu, ưu tiên chụp ảnh kín đáo nếu nghi ngờ.",
       lat: 20.9702,
       lng: 105.7778,
@@ -161,6 +165,8 @@
       hours: "06:00 – 12:00",
       note: "Hồ Đền Lừ, Hoàng Mai",
       area: "Hoàng Mai (gần tâm lạc)",
+      image: "./assets/images/markets/cho-den-lu.jpg",
+      imageAlt: "Ven đường công viên Hồ Đền Lừ – điểm họp phiên sáng sớm tại Hoàng Mai",
       meetingTip: "Đi sớm khung 06:30–09:00 ven đường công viên Hồ Đền Lừ và đầu Tam Trinh.",
       lat: 20.984988,
       lng: 105.855031,
@@ -174,6 +180,8 @@
       hours: "06:00 – 12:00",
       note: "Bờ sông Kim Ngưu / Minh Khai",
       area: "Hai Bà Trưng (sát Thanh Nhàn)",
+      image: "./assets/images/markets/cho-mo.jpg",
+      imageAlt: "Khu vực bờ sông Kim Ngưu – Chợ Mơ mới sát trục Thanh Nhàn",
       meetingTip: "Rà khu vực bờ sông Kim Ngưu – cầu Mai Động và dãy hàng trước cổng Chợ Mơ.",
       lat: 20.996903,
       lng: 105.850586,
@@ -213,6 +221,8 @@
             hours: m.hours,
             note: m.note,
             area: m.area,
+            image: m.image || "",
+            imageAlt: m.imageAlt || m.name,
             meetingTip: m.meetingTip,
             lat: m.lat,
             lng: m.lng,
@@ -233,7 +243,8 @@
   function buildSingleMarketZaloInvite(market, siteBaseUrl, contact) {
     if (!market) return "";
     const ownerPhone = (contact && contact.phoneDisplay) || "0348 260 064";
-    const ownerZalo = (contact && contact.zaloUrl) || "https://zalo.me/0348260064";
+    const botUrl = String((contact && contact.zaloCommunityBotUrl) || "").trim();
+    const ownerZalo = botUrl || (contact && contact.zaloUrl) || "https://zalo.me/0348260064";
     const cleanBase = String(siteBaseUrl || "").split("?")[0].split("#")[0];
     const joinLink = `${cleanBase}?join=${encodeURIComponent(market.id)}#cung-tim-tho`;
     const whenBadge =
@@ -256,7 +267,8 @@
 
   function buildAllMarketsZaloInvite(markets, siteBaseUrl, contact) {
     const ownerPhone = (contact && contact.phoneDisplay) || "0348 260 064";
-    const ownerZalo = (contact && contact.zaloUrl) || "https://zalo.me/0348260064";
+    const botUrl = String((contact && contact.zaloCommunityBotUrl) || "").trim();
+    const ownerZalo = botUrl || (contact && contact.zaloUrl) || "https://zalo.me/0348260064";
     const cleanBase = String(siteBaseUrl || "").split("?")[0].split("#")[0];
     const lines = [
       "🐾 [KÊU GỌI CÙNG ĐÓN CHỢ PHIÊN TÌM BÉ CORGI THỎ – HÀ NỘI]",

@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="canonical" href="https://timthocorgi.web.app/" />
+  <script>
+    if (location.hostname === "henryaccgg-star.github.io") {
+      var targetUrl = "https://timthocorgi.web.app" + location.pathname.replace(/^\/tim-tho\/?/, "/") + location.search + location.hash;
+      fetch("https://timthocorgi.web.app/data/DailySummary.csv", { method: "HEAD", mode: "cors", cache: "no-store" })
+        .then(function (r) { if (r && r.ok) location.replace(targetUrl); })
+        .catch(function () {});
+    }
+  </script>
   <title>Tìm bé Corgi Thỏ · Hà Nội (Hiếu 0348 260 064)</title>
   <meta name="description" content="Bản đồ tìm bé Pembroke Welsh Corgi tên Thỏ thất lạc lúc 11:00 ngày 13/12/2026 tại Công viên Võ Thị Sáu, Thanh Nhàn, Hà Nội. Đeo đai ngực đỏ và rọ mõm nhựa." />
   <link rel="icon" type="image/png" href="./assets/images/tho-logo.png" />
@@ -343,11 +352,11 @@
                 </svg>
                 <span>Gọi 0348 260 064</span>
               </a>
-              <a class="btn btn-zalo-outline" href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-zalo-outline js-primary-zalo-link" href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
                 </svg>
-                <span>Nhắn Zalo</span>
+                <span class="js-primary-zalo-label">Nhắn Zalo</span>
               </a>
             </div>
           </div>
@@ -442,11 +451,11 @@
                 </svg>
                 <span>Gửi cả 4 lịch chợ &amp; Maps qua Zalo</span>
               </button>
-              <a class="btn btn-zalo-outline" href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-zalo-outline js-primary-zalo-link" href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
                 </svg>
-                <span>Nhắn Zalo Hiếu</span>
+                <span class="js-primary-zalo-label">Nhắn Zalo Hiếu</span>
               </a>
             </div>
           </div>
@@ -515,7 +524,7 @@
         <div class="report-shell">
           <div class="report-intro">
             <p class="report-pledge">
-              Nếu nhìn thấy bé ngoài đường hoặc đang giữ hộ bé an toàn, xin nhắn trực tiếp cho anh Hiếu (0348 260 064). Gia đình xin hậu tạ xứng đáng và giữ kín thông tin người báo.
+              Nếu nhìn thấy bé ngoài đường hoặc đang giữ hộ bé an toàn, xin gửi thông tin ngay bên dưới (hoặc nhắn <a class="js-primary-zalo-link" href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer">Zalo 0348 260 064</a>). Hệ thống <strong>Bot Agent AI</strong> tự động tiếp nhận 24/7, lưu ảnh &amp; lọc tin khẩn báo thẳng về máy anh Hiếu — gia đình xin hậu tạ xứng đáng và giữ kín thông tin người báo.
             </p>
             <div class="gps-bar">
               <button id="btn-get-gps" class="btn btn-primary" type="button">
@@ -622,11 +631,11 @@
         </svg>
         <span>Gọi 0348 260 064</span>
       </a>
-      <a href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer" class="btn btn-zalo-outline">
+      <a href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer" class="btn btn-zalo-outline js-primary-zalo-link">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
         </svg>
-        <span>Zalo</span>
+        <span class="js-sticky-zalo-label">Zalo</span>
       </a>
       <button id="btn-sticky-report" class="btn btn-outline" type="button">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

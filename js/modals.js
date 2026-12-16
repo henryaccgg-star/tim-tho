@@ -298,10 +298,21 @@
       const shareBtnHtml = canShareFiles
         ? `<button id="btn-share-report-files" class="btn btn-primary" type="button">Gửi ${shareFiles.length} ảnh + vị trí qua Zalo</button>`
         : "";
+      const botUrl = String(cfg.CONTACT.zaloCommunityBotUrl || "").trim();
+      const useBotFirst = Boolean(botUrl && cfg.CONTACT.preferBotForPublicZalo !== false);
+      const zaloButtonsHtml = useBotFirst
+        ? `
+          <a class="btn btn-zalo" href="${botUrl}" target="_blank" rel="noopener noreferrer">${cfg.CONTACT.zaloCommunityBotLabel || "Zalo Bot AI 24/7"}</a>
+          <a class="btn btn-zalo-outline" href="${cfg.CONTACT.zaloUrl}" target="_blank" rel="noopener noreferrer">Zalo ${cfg.CONTACT.ownerName} (${cfg.CONTACT.phoneRaw})</a>`
+        : `
+          <a class="btn btn-zalo-outline" href="${cfg.CONTACT.zaloUrl}" target="_blank" rel="noopener noreferrer">Mở Zalo ${cfg.CONTACT.phoneRaw}</a>${
+            botUrl
+              ? `\n          <a class="btn btn-zalo-outline" href="${botUrl}" target="_blank" rel="noopener noreferrer">${cfg.CONTACT.zaloCommunityBotLabel || "Zalo Bot AI 24/7"}</a>`
+              : ""
+          }`;
       return `
         <div class="status-actions">
-          ${shareBtnHtml}
-          <a class="btn btn-zalo-outline" href="${cfg.CONTACT.zaloUrl}" target="_blank" rel="noopener noreferrer">Mở Zalo ${cfg.CONTACT.phoneRaw}</a>
+          ${shareBtnHtml}${zaloButtonsHtml}
           <a class="btn btn-outline" href="sms:${cfg.CONTACT.phoneRaw}?&body=${smsBody}">Gửi SMS kèm vị trí</a>
           <a class="btn btn-primary" href="tel:${cfg.CONTACT.phoneRaw}">Gọi ngay</a>
         </div>

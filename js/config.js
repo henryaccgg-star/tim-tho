@@ -15,6 +15,10 @@ window.THO_CONFIG = {
     phoneRaw: "0348260064",
     phoneDisplay: "0348 260 064",
     zaloUrl: "https://zalo.me/0348260064",
+    // Khi điền link Bot Zalo Cộng Đồng (zalo.me/...), nút Zalo chính sẽ tự chuyển qua Bot AI lọc tin & chống cò lừa đảo 24/7 trước khi báo về Zalo Hiếu
+    zaloCommunityBotUrl: "",
+    zaloCommunityBotLabel: "Zalo Bot AI 24/7",
+    preferBotForPublicZalo: true,
     fanpageUrl: "https://www.facebook.com/profile.php?id=61597375510923",
     fanpageName: "Tìm chó Corgi Thỏ - Hà Nội",
   },

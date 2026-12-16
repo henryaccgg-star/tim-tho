@@ -525,6 +525,27 @@
     }
   }
 
+  function applyZaloBotRouting() {
+    const cfg = global.THO_CONFIG;
+    if (!cfg || !cfg.CONTACT) return;
+    const botUrl = String(cfg.CONTACT.zaloCommunityBotUrl || "").trim();
+    const useBot = Boolean(botUrl && cfg.CONTACT.preferBotForPublicZalo !== false);
+    const targetHref = useBot ? botUrl : cfg.CONTACT.zaloUrl;
+    const botLabel = cfg.CONTACT.zaloCommunityBotLabel || "Zalo Bot AI 24/7";
+
+    document.querySelectorAll(".js-primary-zalo-link").forEach((el) => {
+      el.setAttribute("href", targetHref);
+    });
+    if (useBot) {
+      document.querySelectorAll(".js-primary-zalo-label").forEach((el) => {
+        el.textContent = botLabel;
+      });
+      document.querySelectorAll(".js-sticky-zalo-label").forEach((el) => {
+        el.textContent = "Zalo Bot";
+      });
+    }
+  }
+
   function renderMarketsIntoGrid(gridEl, statusBoxId, markets, highlightId) {
     if (!gridEl || !global.ThoLunar) return;
     const cfg = global.THO_CONFIG;
@@ -540,28 +561,36 @@
               ? "NGÀY MAI HỌP PHIÊN"
               : `Còn ${m.daysUntil} ngày (${m.solarLabel})`;
         const isHighlighted = highlightId && highlightId === m.id;
+        const thumbHtml = m.image
+          ? `<div class="lunar-media">
+               <img class="lunar-thumb" src="${escapeHtml(m.image)}" alt="${escapeHtml(m.imageAlt || m.name)}" width="800" height="480" loading="lazy" />
+             </div>`
+          : "";
         return `
           <article class="lunar-card ${m.daysUntil <= 1 ? "today" : ""} ${isHighlighted ? "is-highlighted" : ""}" data-market-id="${escapeHtml(m.id)}">
-            <div class="lunar-card-top">
-              <div class="lunar-badge">${escapeHtml(badge)}</div>
-              <span class="lunar-area-tag">${escapeHtml(m.area)}</span>
-            </div>
-            <h4 class="lunar-name">${escapeHtml(m.name)}</h4>
-            <div class="lunar-meta tnum">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              <span>${escapeHtml(m.fullSolarLabel)} (${escapeHtml(m.lunarLabel)}) · ${escapeHtml(m.hours)}</span>
-            </div>
-            <div class="lunar-note">${escapeHtml(m.note)}</div>
-            <div class="lunar-card-actions">
-              <button type="button" class="btn btn-zalo-outline btn-share-market-zalo" data-market-id="${escapeHtml(m.id)}">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
-                </svg>
-                <span>Gửi giờ &amp; Maps qua Zalo</span>
-              </button>
-              <div class="lunar-sub-actions">
-                <a class="btn btn-outline" href="${escapeHtml(m.mapsUrl)}" target="_blank" rel="noopener noreferrer">Mở Google Maps</a>
-                <button type="button" class="btn btn-outline btn-focus-market-map" data-lat="${escapeHtml(m.lat)}" data-lng="${escapeHtml(m.lng)}">Xem trên bản đồ</button>
+            ${thumbHtml}
+            <div class="lunar-card-body">
+              <div class="lunar-card-top">
+                <div class="lunar-badge">${escapeHtml(badge)}</div>
+                <span class="lunar-area-tag">${escapeHtml(m.area)}</span>
+              </div>
+              <h4 class="lunar-name">${escapeHtml(m.name)}</h4>
+              <div class="lunar-meta tnum">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>${escapeHtml(m.fullSolarLabel)} (${escapeHtml(m.lunarLabel)}) · ${escapeHtml(m.hours)}</span>
+              </div>
+              <div class="lunar-note">${escapeHtml(m.note)}</div>
+              <div class="lunar-card-actions">
+                <button type="button" class="btn btn-zalo-outline btn-share-market-zalo" data-market-id="${escapeHtml(m.id)}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                  </svg>
+                  <span>Gửi giờ &amp; Maps qua Zalo</span>
+                </button>
+                <div class="lunar-sub-actions">
+                  <a class="btn btn-outline" href="${escapeHtml(m.mapsUrl)}" target="_blank" rel="noopener noreferrer">Mở Google Maps</a>
+                  <button type="button" class="btn btn-outline btn-focus-market-map" data-lat="${escapeHtml(m.lat)}" data-lng="${escapeHtml(m.lng)}">Xem trên bản đồ</button>
+                </div>
               </div>
             </div>
           </article>
@@ -668,7 +697,8 @@
       renderLunarMarkets(joinId);
     }
 
-    // Initialize timer, carousel, modals, fanpage section, and map immediately before remote CSV
+    // Initialize timer, carousel, modals, fanpage section, Zalo Bot routing, and map immediately before remote CSV
+    applyZaloBotRouting();
     startElapsedClock(cfg.LOST_DATE_ISO);
     global.ThoCarousel?.init();
     global.ThoModals.initModals();
