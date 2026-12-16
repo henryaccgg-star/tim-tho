@@ -174,7 +174,10 @@
       renderLunarMarkets();
     }
 
-    // Initialize map whenever default/team view is active
+    // Initialize carousel, modals, and map immediately before awaiting remote CSV
+    global.ThoCarousel?.init();
+    global.ThoModals.initModals();
+
     if (mode === "default" || mode === "team") {
       global.ThoMap.init("map", cfg.LOST_CENTER.lat, cfg.LOST_CENTER.lng);
       global.ThoMap.invalidateSize();
@@ -235,7 +238,6 @@
     }
 
     global.ThoPoster.renderPosterAndFlyer(stats, data.daily || {});
-    global.ThoModals.initModals();
   }
 
   document.addEventListener("DOMContentLoaded", bootstrap);

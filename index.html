@@ -8,7 +8,7 @@
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./css/style.css" />
@@ -27,15 +27,79 @@
   <div id="default-view">
     <header class="nav-mast no-print">
       <div class="container mast-inner">
+        <div class="mast-mascot-wrap" aria-hidden="true">
+          <svg class="mast-mascot-svg" viewBox="0 0 80 80" fill="none">
+            <path d="M16 40L10 12C9.4 9.5 12.2 7.8 14.3 9.2L31 21Z" class="svg-fur" />
+            <path d="M18.5 34L14 15L26 23Z" class="svg-ear-pink" />
+            <path d="M64 40L70 12C70.6 9.5 67.8 7.8 65.7 9.2L49 21Z" class="svg-fur" />
+            <path d="M61.5 34L66 15L54 23Z" class="svg-ear-pink" />
+            <ellipse cx="40" cy="46" rx="25" ry="22" class="svg-fur" />
+            <path d="M35.5 24C37.5 23.7 42.5 23.7 44.5 24L42.5 46H37.5Z" class="svg-cream" />
+            <path d="M17 50C17 44 26 42 40 42C54 42 63 44 63 50C63 61 53 68 40 68C27 68 17 61 17 50Z" class="svg-cream" />
+            <circle cx="29" cy="43" r="3.4" class="svg-nose" />
+            <circle cx="51" cy="43" r="3.4" class="svg-nose" />
+            <circle cx="30" cy="41.8" r="1.2" class="svg-cream" />
+            <circle cx="52" cy="41.8" r="1.2" class="svg-cream" />
+            <path d="M35.5 50.5C35.5 48.2 44.5 48.2 44.5 50.5C44.5 52.8 41.5 55.2 40 55.2C38.5 55.2 35.5 52.8 35.5 50.5Z" class="svg-nose" />
+            <path d="M34 57.5C36 60 38.5 60 40 58C41.5 60 44 60 46 57.5" class="svg-stroke" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M25 65.5C30 69 50 69 55 65.5" class="svg-collar" stroke-width="4.5" stroke-linecap="round" />
+            <rect x="26" y="64" width="28" height="5" rx="2.5" class="svg-collar" />
+            <circle cx="40" cy="69" r="3" class="svg-fur-deep" />
+          </svg>
+        </div>
         <p class="mast-line">HÀ NỘI · <span id="mast-day">NGÀY 4</span> · TÌM KIẾM KHẨN CẤP</p>
-        <h1 class="mast-name">TÌM BÉ CORGI THỎ</h1>
+        <h1 class="mast-name">Tìm Bé Corgi Thỏ</h1>
         <p class="mast-sub">Lạc lúc 11:00 ngày 13/12/2026 tại Công viên Võ Thị Sáu, Thanh Nhàn</p>
         <nav class="mast-nav" aria-label="Điều hướng chính">
-          <a class="nav__link" href="#nhan-dang">Nhận dạng</a>
-          <a class="nav__link" href="#diem-dieu-phoi">Bản đồ rà</a>
-          <a class="nav__link" href="#bao-tin">Báo GPS</a>
+          <a class="nav__link" href="#nhan-dang">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span>Nhận dạng</span>
+          </a>
+          <a class="nav__link" href="#diem-dieu-phoi">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z" />
+              <path d="M9 4v13.5M15 6.5V20" />
+            </svg>
+            <span>Bản đồ rà</span>
+          </a>
+          <a class="nav__link" href="#bao-tin">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+              <circle cx="12" cy="11" r="2.2" />
+            </svg>
+            <span>Báo GPS</span>
+          </a>
         </nav>
-        <hr class="mast-rule double" aria-hidden="true" />
+        <div class="mast-paw-divider" aria-hidden="true">
+          <span class="mast-paw-line"></span>
+          <span class="mast-paws">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="6.5" cy="9" r="2.1" />
+              <circle cx="10.2" cy="5.8" r="2.1" />
+              <circle cx="14.5" cy="5.8" r="2.1" />
+              <circle cx="18" cy="9" r="2.1" />
+              <path d="M12 10.5c-3.1 0-5.4 2.2-5.4 4.8 0 1.9 1.3 3.2 2.9 3.2 1 0 1.7-.4 2.5-.4s1.5.4 2.5.4c1.6 0 2.9-1.3 2.9-3.2 0-2.6-2.3-4.8-5.4-4.8Z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="6.5" cy="9" r="2.1" />
+              <circle cx="10.2" cy="5.8" r="2.1" />
+              <circle cx="14.5" cy="5.8" r="2.1" />
+              <circle cx="18" cy="9" r="2.1" />
+              <path d="M12 10.5c-3.1 0-5.4 2.2-5.4 4.8 0 1.9 1.3 3.2 2.9 3.2 1 0 1.7-.4 2.5-.4s1.5.4 2.5.4c1.6 0 2.9-1.3 2.9-3.2 0-2.6-2.3-4.8-5.4-4.8Z" />
+            </svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="6.5" cy="9" r="2.1" />
+              <circle cx="10.2" cy="5.8" r="2.1" />
+              <circle cx="14.5" cy="5.8" r="2.1" />
+              <circle cx="18" cy="9" r="2.1" />
+              <path d="M12 10.5c-3.1 0-5.4 2.2-5.4 4.8 0 1.9 1.3 3.2 2.9 3.2 1 0 1.7-.4 2.5-.4s1.5.4 2.5.4c1.6 0 2.9-1.3 2.9-3.2 0-2.6-2.3-4.8-5.4-4.8Z" />
+            </svg>
+          </span>
+          <span class="mast-paw-line"></span>
+        </div>
       </div>
     </header>
 
@@ -107,45 +171,180 @@
 
       <!-- PILLAR 1: NHẬN DẠNG BÉ THỎ -->
       <section id="nhan-dang" class="section-tho">
-        <h2 class="section-title">Nhận dạng bé Thỏ</h2>
+        <div class="section-head-cute">
+          <span class="title-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="6.5" cy="9" r="2.1" />
+              <circle cx="10.2" cy="5.8" r="2.1" />
+              <circle cx="14.5" cy="5.8" r="2.1" />
+              <circle cx="18" cy="9" r="2.1" />
+              <path d="M12 10.5c-3.1 0-5.4 2.2-5.4 4.8 0 1.9 1.3 3.2 2.9 3.2 1 0 1.7-.4 2.5-.4s1.5.4 2.5.4c1.6 0 2.9-1.3 2.9-3.2 0-2.6-2.3-4.8-5.4-4.8Z" />
+            </svg>
+          </span>
+          <h2 class="section-title">Nhận dạng bé Thỏ</h2>
+        </div>
         <div class="tho-diptych">
           <div class="tho-media">
-            <figure class="photo-lead">
-              <img src="./assets/images/tho-harness.jpg" width="900" height="675" fetchpriority="high" alt="Bé Corgi Thỏ đeo đai ngực đỏ và rọ mõm nhựa" />
-              <figcaption class="photo-cap">Ảnh thực tế lúc lạc: Đeo đai ngực đỏ và rọ mõm nhựa hồng nhạt</figcaption>
-            </figure>
-            <div class="photo-pair">
-              <figure class="photo-sub">
-                <img src="./assets/images/tho-face.jpg" width="600" height="600" loading="lazy" alt="Cận mặt bé Thỏ có sọc trắng mảnh thẳng giữa trán" />
-                <figcaption class="photo-cap">Sọc trắng mảnh giữa trán, mắt nâu</figcaption>
-              </figure>
-              <figure class="photo-sub">
-                <img src="./assets/images/tho-top.jpg" width="600" height="600" loading="lazy" alt="Bé Thỏ nhìn từ trên xuống với bờm trắng kín 360 độ và đuôi cụt tròn" />
-                <figcaption class="photo-cap">Bờm trắng kín 360° · Đuôi cụt tròn</figcaption>
-              </figure>
+            <div id="tho-carousel" class="tho-carousel" role="region" aria-roledescription="carousel" aria-label="Bộ ảnh nhận dạng bé Corgi Thỏ" tabindex="0">
+              <div class="carousel-stage">
+                <div id="carousel-counter" class="carousel-counter tnum" aria-live="polite">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" />
+                    <circle cx="12" cy="13" r="3.5" />
+                  </svg>
+                  <span id="carousel-counter-text">1 / 8</span>
+                </div>
+
+                <div id="carousel-track" class="carousel-track">
+                  <figure class="carousel-slide" data-slide-index="0">
+                    <img src="./assets/images/slides/slide-01-luc-lac.jpg" width="1200" height="900" fetchpriority="high" alt="Ảnh thực tế bé Thỏ lúc lạc: đeo đai ngực đỏ và rọ mõm nhựa hồng nhạt" />
+                    <figcaption class="photo-cap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v4l2.5 2.5" /></svg>
+                      <span>Ảnh thực tế lúc lạc: Đeo đai ngực đỏ &amp; rọ mõm nhựa hồng nhạt</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="carousel-slide" data-slide-index="1">
+                    <img src="./assets/images/slides/slide-02-dai-do.jpg" width="1200" height="900" loading="lazy" alt="Bé Thỏ đeo đai ngực màu đỏ viền xám, bờm trắng dày quanh cổ" />
+                    <figcaption class="photo-cap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" /></svg>
+                      <span>Đai ngực đỏ viền xám, bờm trắng dày quanh cổ</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="carousel-slide" data-slide-index="2">
+                    <img src="./assets/images/slides/slide-03-can-mat.jpg" width="1200" height="900" loading="lazy" alt="Cận mặt bé Thỏ có sọc trắng mảnh thẳng giữa trán và mũi đen" />
+                    <figcaption class="photo-cap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                      <span>Sọc trắng mảnh thẳng giữa trán · Mũi đen rõ nét</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="carousel-slide" data-slide-index="3">
+                    <img class="slide-img--contain" src="./assets/images/slides/slide-04-toan-than.jpg" width="1200" height="552" loading="lazy" alt="Toàn thân bé Thỏ lông vàng kem, bờm trắng 360 độ và đuôi cụt tròn" />
+                    <figcaption class="photo-cap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m9 12 2 2 4-4" /></svg>
+                      <span>Toàn thân lưng vàng kem · Bờm trắng 360° &amp; đuôi cụt tròn</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="carousel-slide" data-slide-index="4">
+                    <img src="./assets/images/slides/slide-05-goc-nghieng.jpg" width="1200" height="900" loading="lazy" alt="Góc nghiêng bé Thỏ tai vểnh lớn và đeo đai đỏ" />
+                    <figcaption class="photo-cap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" /><circle cx="12" cy="11" r="2" /></svg>
+                      <span>Góc nghiêng tai dựng lớn, bờm trắng nổi bật trên cỏ</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="carousel-slide" data-slide-index="5">
+                    <img src="./assets/images/slides/slide-06-ngoai-troi.jpg" width="1200" height="900" loading="lazy" alt="Bé Thỏ ngồi ngoài bãi cỏ công viên nhìn trực diện" />
+                    <figcaption class="photo-cap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+                      <span>Dáng ngồi ngoài trời, ngực trắng, mắt nâu hiền lành</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="carousel-slide" data-slide-index="6">
+                    <img src="./assets/images/slides/slide-07-dang-nam.jpg" width="1200" height="900" loading="lazy" alt="Dáng nằm của bé Thỏ cho thấy chân ngắn và mông tròn đuôi cụt" />
+                    <figcaption class="photo-cap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h18M4 14v3M20 14v3M6 10h12a2 2 0 0 1 2 2v2H4v-2a2 2 0 0 1 2-2Z" /></svg>
+                      <span>Dáng nằm thu gọn chân ngắn &amp; phần mông tròn đuôi cụt</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="carousel-slide" data-slide-index="7">
+                    <img src="./assets/images/slides/slide-08-nu-cuoi.jpg" width="1200" height="900" loading="lazy" alt="Cận mặt bé Thỏ cái 7-8 tuổi nhìn lại hiền lành" />
+                    <figcaption class="photo-cap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" /></svg>
+                      <span>Cận mặt bé Thỏ (Corgi cái 7–8 tuổi), rất dạn người quen</span>
+                    </figcaption>
+                  </figure>
+                </div>
+
+                <button id="carousel-prev" class="carousel-nav-btn carousel-nav-btn--prev" type="button" aria-label="Ảnh trước">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button id="carousel-next" class="carousel-nav-btn carousel-nav-btn--next" type="button" aria-label="Ảnh tiếp theo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="carousel-thumbs" role="group" aria-label="Chọn ảnh nhận dạng bé Thỏ">
+                <button class="carousel-thumb is-active" type="button" data-slide="0" aria-label="Xem ảnh 1: Lúc lạc đeo đai đỏ" aria-current="true">
+                  <img src="./assets/images/slides/slide-01-luc-lac.jpg" alt="" loading="lazy" />
+                </button>
+                <button class="carousel-thumb" type="button" data-slide="1" aria-label="Xem ảnh 2: Đai ngực đỏ">
+                  <img src="./assets/images/slides/slide-02-dai-do.jpg" alt="" loading="lazy" />
+                </button>
+                <button class="carousel-thumb" type="button" data-slide="2" aria-label="Xem ảnh 3: Cận sọc trán">
+                  <img src="./assets/images/slides/slide-03-can-mat.jpg" alt="" loading="lazy" />
+                </button>
+                <button class="carousel-thumb" type="button" data-slide="3" aria-label="Xem ảnh 4: Toàn thân đuôi cụt">
+                  <img src="./assets/images/slides/slide-04-toan-than.jpg" alt="" loading="lazy" />
+                </button>
+                <button class="carousel-thumb" type="button" data-slide="4" aria-label="Xem ảnh 5: Góc nghiêng">
+                  <img src="./assets/images/slides/slide-05-goc-nghieng.jpg" alt="" loading="lazy" />
+                </button>
+                <button class="carousel-thumb" type="button" data-slide="5" aria-label="Xem ảnh 6: Ngoài trời">
+                  <img src="./assets/images/slides/slide-06-ngoai-troi.jpg" alt="" loading="lazy" />
+                </button>
+                <button class="carousel-thumb" type="button" data-slide="6" aria-label="Xem ảnh 7: Dáng nằm">
+                  <img src="./assets/images/slides/slide-07-dang-nam.jpg" alt="" loading="lazy" />
+                </button>
+                <button class="carousel-thumb" type="button" data-slide="7" aria-label="Xem ảnh 8: Cận mặt Thỏ">
+                  <img src="./assets/images/slides/slide-08-nu-cuoi.jpg" alt="" loading="lazy" />
+                </button>
+              </div>
             </div>
           </div>
 
           <div class="tho-specs">
             <dl class="spec-sheet tnum">
-              <dt>Tên gọi</dt>
+              <dt>
+                <span class="spec-label-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" /><circle cx="7" cy="7" r="1.5" /></svg>
+                  <span>Tên gọi</span>
+                </span>
+              </dt>
               <dd>Thỏ</dd>
 
-              <dt>Giống &amp; tuổi</dt>
+              <dt>
+                <span class="spec-label-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><path d="M9 9h.01M15 9h.01" /></svg>
+                  <span>Giống &amp; tuổi</span>
+                </span>
+              </dt>
               <dd>Pembroke Welsh Corgi · Cái · 7–8 tuổi</dd>
 
-              <dt>Bộ lông &amp; đuôi</dt>
+              <dt>
+                <span class="spec-label-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.26L20.4 9.1l-4.2 4.1.99 5.77L12 16.25l-5.19 2.72.99-5.77-4.2-4.1 5.8-.84Z" /></svg>
+                  <span>Bộ lông &amp; đuôi</span>
+                </span>
+              </dt>
               <dd>Vàng kem — bờm trắng kín 360° · Sọc trắng mảnh giữa trán · Đuôi cụt tròn</dd>
 
-              <dt>Trang bị lúc lạc</dt>
+              <dt>
+                <span class="spec-label-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg>
+                  <span>Trang bị lúc lạc</span>
+                </span>
+              </dt>
               <dd>Đai ngực màu đỏ + rọ mõm nhựa hồng nhạt/be</dd>
 
-              <dt>Khu vực tìm</dt>
+              <dt>
+                <span class="spec-label-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" /><circle cx="12" cy="11" r="2" /></svg>
+                  <span>Khu vực tìm</span>
+                </span>
+              </dt>
               <dd>Công viên Võ Thị Sáu — Thanh Nhàn — Minh Khai — Tam Trinh — Lĩnh Nam</dd>
             </dl>
 
             <div class="protocol-block">
-              <h3 class="protocol-title">Ba việc cần làm ngay khi nhìn thấy bé</h3>
+              <div class="protocol-head">
+                <svg class="protocol-mascot" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-7-4.35-9-9.5C1.6 7.9 4.5 4 8.4 4c1.9 0 3.2 1 3.6 2 .4-1 1.7-2 3.6-2 3.9 0 6.8 3.9 5.4 7.5C19 16.65 12 21 12 21Z" />
+                </svg>
+                <h3 class="protocol-title">Ba việc cần làm ngay khi nhìn thấy bé</h3>
+              </div>
               <ol class="protocol-list">
                 <li>
                   <span class="protocol-num tnum">01</span>
@@ -163,9 +362,25 @@
             </div>
 
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#bao-tin" id="btn-jump-report">Báo vị trí GPS</a>
-              <a class="btn btn-outline" href="tel:0348260064">Gọi 0348 260 064</a>
-              <a class="btn btn-outline" href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+              <a class="btn btn-primary" href="#bao-tin" id="btn-jump-report">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+                  <circle cx="12" cy="11" r="2" />
+                </svg>
+                <span>Báo vị trí GPS</span>
+              </a>
+              <a class="btn btn-outline" href="tel:0348260064">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
+                </svg>
+                <span>Gọi 0348 260 064</span>
+              </a>
+              <a class="btn btn-zalo-outline" href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                </svg>
+                <span>Nhắn Zalo</span>
+              </a>
             </div>
           </div>
         </div>
@@ -173,7 +388,15 @@
 
       <!-- PILLAR 2: CÁC ĐIỂM ĐIỀU PHỐI & BẢN ĐỒ RÀ SOÁT -->
       <section id="diem-dieu-phoi" class="section-map">
-        <h2 class="section-title">Các điểm điều phối và bản đồ rà soát</h2>
+        <div class="section-head-cute">
+          <span class="title-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z" />
+              <path d="M9 4v13.5M15 6.5V20" />
+            </svg>
+          </span>
+          <h2 class="section-title">Các điểm điều phối và bản đồ rà soát</h2>
+        </div>
 
         <div class="stat-strip tnum">
           <div class="stat-cell">
@@ -200,10 +423,22 @@
         <p id="data-source-note" class="data-note">Đang đồng bộ Google Sheets...</p>
 
         <div class="filter-strip" role="group" aria-label="Lọc điểm bản đồ">
-          <button class="pill active" type="button" data-filter="ALL">Tất cả</button>
-          <button class="pill" type="button" data-filter="MANH_MOI">Tuyến đã rà</button>
-          <button class="pill" type="button" data-filter="DIEM_BAN">Điểm bán &amp; Chợ</button>
-          <button class="pill" type="button" data-filter="AP_PHICH">Áp phích</button>
+          <button class="pill active" type="button" data-filter="ALL">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12h8" /></svg>
+            <span>Tất cả</span>
+          </button>
+          <button class="pill" type="button" data-filter="MANH_MOI">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-6" /><path d="M16 9h4v4" /></svg>
+            <span>Tuyến đã rà</span>
+          </button>
+          <button class="pill" type="button" data-filter="DIEM_BAN">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-4h14l2 4v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z" /><path d="M9 21V12h6v9" /></svg>
+            <span>Điểm bán &amp; Chợ</span>
+          </button>
+          <button class="pill" type="button" data-filter="AP_PHICH">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></svg>
+            <span>Áp phích</span>
+          </button>
         </div>
 
         <div class="map-shell">
@@ -216,6 +451,10 @@
             <span class="legend-item"><span class="dot dot--route" aria-hidden="true"></span> Tuyến rà sáng sớm</span>
             <span class="legend-item"><span class="dot dot--clue" aria-hidden="true"></span> Manh mối xác minh</span>
           </div>
+          <p class="map-oss-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m9 12 2 2 4-4" /></svg>
+            <span>Bản đồ mã nguồn mở Leaflet · Lớp OpenStreetMap HOT / DE / FR (miễn phí 100%, không cần API key)</span>
+          </p>
         </div>
 
         <div class="coord-grid">
@@ -238,7 +477,15 @@
 
       <!-- PILLAR 3: BÁO TIN VÀ GỬI VỊ TRÍ NHANH -->
       <section id="bao-tin" class="section-report">
-        <h2 class="section-title">Báo tin và gửi vị trí nhanh</h2>
+        <div class="section-head-cute">
+          <span class="title-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+              <circle cx="12" cy="11" r="2.2" />
+            </svg>
+          </span>
+          <h2 class="section-title">Báo tin và gửi vị trí nhanh</h2>
+        </div>
         <div class="report-shell">
           <div class="report-intro">
             <p class="report-pledge">
@@ -304,7 +551,13 @@
               <textarea id="gps-note" class="field-input" rows="2" placeholder="VD: Bé vẫn đeo đai đỏ…"></textarea>
             </div>
 
-            <button id="btn-submit-gps" type="submit" class="btn btn-primary btn-lg">Gửi vị trí cho anh Hiếu</button>
+            <button id="btn-submit-gps" type="submit" class="btn btn-primary btn-lg">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+              <span>Gửi vị trí cho anh Hiếu</span>
+            </button>
             <div id="gps-submit-result" class="status-banner hidden" aria-live="polite"></div>
           </form>
         </div>
@@ -326,9 +579,25 @@
     </footer>
 
     <aside class="cta-sticky no-print" aria-label="Liên hệ nhanh">
-      <a href="tel:0348260064" class="btn btn-primary">Gọi 0348 260 064</a>
-      <a href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Zalo</a>
-      <button id="btn-sticky-report" class="btn btn-outline" type="button">Báo GPS</button>
+      <a href="tel:0348260064" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
+        </svg>
+        <span>Gọi 0348 260 064</span>
+      </a>
+      <a href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer" class="btn btn-zalo-outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+        </svg>
+        <span>Zalo</span>
+      </a>
+      <button id="btn-sticky-report" class="btn btn-outline" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+          <circle cx="12" cy="11" r="2.2" />
+        </svg>
+        <span>Báo GPS</span>
+      </button>
     </aside>
   </div>
 
@@ -460,6 +729,7 @@
   <script src="./js/lunar.js"></script>
   <script src="./js/sheets.js"></script>
   <script src="./js/map.js"></script>
+  <script src="./js/carousel.js"></script>
   <script src="./js/modals.js"></script>
   <script src="./js/poster.js"></script>
   <script src="./js/app.js"></script>

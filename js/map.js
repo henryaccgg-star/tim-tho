@@ -1,6 +1,8 @@
 /**
- * Leaflet Map controller: OSM tiles, category filters, radius circles,
- * 150m poster blank-zone overlay (?mode=team), and click-to-pick GPS helper.
+ * Leaflet Map controller: Open-source OSM HOT, OSM Germany & OSM France tiles
+ * (100% free OpenStreetMap community tiles with automatic failover & layer switcher),
+ * category filters, radius circles, 150m poster blank-zone overlay (?mode=team),
+ * cute Corgi-paw origin marker, and click-to-pick GPS helper.
  */
 (function (global) {
   let map = null;
@@ -87,10 +89,51 @@
 
     map = L.map(containerId, { zoomControl: true }).setView([centerLat, centerLng], 13);
 
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const osmHot = L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", {
+      subdomains: "abc",
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map);
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · HOT',
+    });
+
+    const osmDe = L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> DE',
+    });
+
+    const osmFr = L.tileLayer("https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png", {
+      subdomains: "abc",
+      maxZoom: 20,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> France',
+    });
+
+    let hotLoaded = 0;
+    let hotErrors = 0;
+    let switchedFallback = false;
+    osmHot.on("tileload", () => {
+      hotLoaded += 1;
+    });
+    osmHot.on("tileerror", () => {
+      hotErrors += 1;
+      if (!switchedFallback && hotLoaded === 0 && hotErrors >= 3 && map.hasLayer(osmHot)) {
+        switchedFallback = true;
+        map.removeLayer(osmHot);
+        osmDe.addTo(map);
+      }
+    });
+
+    osmHot.addTo(map);
+
+    L.control
+      .layers(
+        {
+          "OpenStreetMap Rõ nét (HOT)": osmHot,
+          "OpenStreetMap Chi tiết (DE)": osmDe,
+          "OpenStreetMap Đường phố (FR)": osmFr,
+        },
+        null,
+        { position: "topright", collapsed: true }
+      )
+      .addTo(map);
 
     const posterRingColor = getTokenColor("--color-pin-poster", "#F06418");
     const routeRingColor = getTokenColor("--color-pin-route", "#2563EB");
@@ -159,13 +202,24 @@
       if (!matchesFilter(pt, activeFilter)) return;
 
       const meta = getCategoryMeta(pt.nhom);
-      const marker = L.circleMarker([pt.lat, pt.lng], {
-        radius: meta.radius,
-        color: strokeColor,
-        weight: 2,
-        fillColor: meta.color,
-        fillOpacity: 0.95,
-      });
+      let marker;
+      if (pt.nhom === "TAM_LAC") {
+        const originIcon = L.divIcon({
+          className: "tho-origin-pin-wrap",
+          html: '<div class="tho-origin-pin" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="9" r="2.1"/><circle cx="10.2" cy="5.8" r="2.1"/><circle cx="14.5" cy="5.8" r="2.1"/><circle cx="18" cy="9" r="2.1"/><path d="M12 10.5c-3.1 0-5.4 2.2-5.4 4.8 0 1.9 1.3 3.2 2.9 3.2 1 0 1.7-.4 2.5-.4s1.5.4 2.5.4c1.6 0 2.9-1.3 2.9-3.2 0-2.6-2.3-4.8-5.4-4.8Z"/></svg></div>',
+          iconSize: [36, 36],
+          iconAnchor: [18, 18],
+        });
+        marker = L.marker([pt.lat, pt.lng], { icon: originIcon });
+      } else {
+        marker = L.circleMarker([pt.lat, pt.lng], {
+          radius: meta.radius,
+          color: strokeColor,
+          weight: 2,
+          fillColor: meta.color,
+          fillOpacity: 0.95,
+        });
+      }
 
       marker.bindPopup(buildPopupHtml(pt, meta));
       marker.addTo(markersLayer);
