@@ -2,65 +2,52 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tìm bé Corgi Thỏ • Bản đồ Theo dõi Hà Nội (Hiếu 0348260064)</title>
-  <meta name="description" content="Bản đồ tìm bé Pembroke Welsh Corgi tên Thỏ thất lạc 11h ngày 13/12/2026 tại Công viên Võ Thị Sáu, Thanh Nhàn, Hà Nội. Đeo đai đỏ & rọ mõm nhựa." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tìm bé Corgi Thỏ · Hà Nội (Hiếu 0348 260 064)</title>
+  <meta name="description" content="Bản đồ tìm bé Pembroke Welsh Corgi tên Thỏ thất lạc lúc 11:00 ngày 13/12/2026 tại Công viên Võ Thị Sáu, Thanh Nhàn, Hà Nội. Đeo đai ngực đỏ và rọ mõm nhựa." />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
 
   <!-- GLOBAL FOUND CELEBRATION BANNER (auto-shown if DailySummary.trang_thai_be === DA_TIM_THAY) -->
   <div class="container">
-    <div id="found-banner" class="found-banner hidden">
-      <h1>🎉 ĐÃ ĐÓN ĐƯỢC BÉ THỎ VỀ NHÀ AN TOÀN!</h1>
+    <div id="found-banner" class="found-banner hidden" role="status" aria-live="polite">
+      <h2 class="found-title">ĐÃ ĐÓN ĐƯỢC BÉ THỎ VỀ NHÀ AN TOÀN</h2>
       <p>Gia đình Hiếu (0348 260 064) xin chân thành cảm ơn cộng đồng Hà Nội đã chia sẻ, dán áp phích và báo tin suốt những ngày qua.</p>
     </div>
   </div>
 
   <!-- ================= DEFAULT & TEAM DASHBOARD VIEW ================= -->
   <div id="default-view">
-    <header class="topbar no-print">
-      <div class="container topbar-inner">
-        <div class="brand">
-          <div class="brand-badge">🐾</div>
-          <div>
-            <div class="brand-title">TÌM BÉ CORGI THỎ • HÀ NỘI</div>
-            <div class="brand-sub">Lạc 11h 13/12/2026 • Công viên Võ Thị Sáu, Thanh Nhàn</div>
-          </div>
-        </div>
-        <div class="topbar-actions">
-          <button id="btn-open-gps-top" class="btn btn-primary" type="button">📍 Báo vừa thấy Thỏ</button>
-          <button id="btn-open-private-top" class="btn btn-teal" type="button">🤝 Liên hệ riêng / Hậu tạ</button>
-          <a href="?mode=poster" class="btn btn-outline">🖼️ Poster 20h</a>
-          <a href="?mode=flyer" class="btn btn-outline">🖨️ Tờ rơi A4</a>
-          <a href="?mode=team" class="btn btn-outline">🧭 Gia đình</a>
-          <a href="tel:0348260064" class="btn btn-outline">☎️ 0348 260 064</a>
-        </div>
+    <header class="nav-mast no-print">
+      <div class="container mast-inner">
+        <p class="mast-line">HÀ NỘI · <span id="mast-day">NGÀY 4</span> · TÌM KIẾM KHẨN CẤP</p>
+        <h1 class="mast-name">TÌM BÉ CORGI THỎ</h1>
+        <p class="mast-sub">Lạc lúc 11:00 ngày 13/12/2026 tại Công viên Võ Thị Sáu, Thanh Nhàn</p>
+        <nav class="mast-nav" aria-label="Điều hướng chính">
+          <a class="nav__link" href="#nhan-dang">Nhận dạng</a>
+          <a class="nav__link" href="#diem-dieu-phoi">Bản đồ rà</a>
+          <a class="nav__link" href="#bao-tin">Báo GPS</a>
+        </nav>
+        <hr class="mast-rule double" aria-hidden="true" />
       </div>
     </header>
 
     <main class="container">
-      <!-- HERO ACTION STRIP -->
-      <section id="hero-strip" class="hero-strip">
-        <div class="hero-text">
-          <h1>Nếu thấy Corgi vàng trắng đeo ĐAI ĐỎ & RỌ MÕM NHỰA — Xin đừng đuổi bé!</h1>
-          <p>Chọn báo vị trí GPS 1 chạm nếu bạn nhìn thấy ngoài đường, hoặc dùng kênh Liên hệ riêng (không cần bật GPS) nếu bạn đang giữ hộ bé / muốn trao đổi hậu tạ.</p>
-        </div>
-        <div class="hero-cta-group">
-          <button id="btn-open-gps-hero" class="btn btn-primary btn-lg" type="button">📍 Báo vị trí GPS ngay</button>
-          <a href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-lg">💬 Nhắn Zalo Hiếu</a>
-        </div>
-      </section>
-
       <!-- TEAM COORDINATION PANEL (?mode=team) -->
-      <section id="team-panel" class="team-panel hidden">
+      <section id="team-panel" class="team-panel hidden" aria-label="Bảng điều phối gia đình">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">🧭 Bảng điều phối Gia đình (`?mode=team`)</h2>
-            <div id="lunar-today-label" style="font-size:13px;font-weight:700;color:#1D4ED8;margin-top:2px;"></div>
+            <h2 class="panel-title">Bảng điều phối gia đình</h2>
+            <p id="lunar-today-label" class="lunar-today"></p>
           </div>
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;cursor:pointer;background:#fff;padding:8px 12px;border-radius:10px;border:1px solid #93C5FD;">
+          <label class="team-toggle" for="toggle-coverage">
             <input type="checkbox" id="toggle-coverage" />
             <span>Hiện vùng phủ áp phích (150m) để tìm vùng trắng</span>
           </label>
@@ -68,209 +55,330 @@
 
         <div id="lunar-markets-grid" class="lunar-grid"></div>
 
-        <form id="form-team-point" style="margin-top:14px;background:#fff;padding:14px;border-radius:12px;border:1px solid #DBEAFE;">
-          <div style="font-weight:800;font-size:14px;color:#13294B;margin-bottom:10px;">➕ Nhập nhanh điểm dán áp phích / cơ sở vừa hỏi (cần mã PIN gia đình)</div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;">
-            <select id="team-nhom" class="form-control">
-              <option value="AP_PHICH">🔴 Áp phích đã dán</option>
-              <option value="TRUC_RA">🔵 Điểm / trục đã rà</option>
-              <option value="DIEM_BAN">🟣 Cơ sở thú cưng / điểm bán</option>
-              <option value="THU_Y">🩺 Phòng khám thú y</option>
-              <option value="MANH_MOI">🟢 Manh mối đã xác minh</option>
-            </select>
-            <input id="team-title" class="form-control" placeholder="Tên công khai (tránh số nhà nhạy cảm)" required />
-            <input id="team-area" class="form-control" placeholder="Tuyến phố / phường" required />
-            <input id="team-coords" class="form-control" placeholder="21.0045, 105.8561 hoặc link GMaps" required />
-            <input id="team-qty" class="form-control" type="number" min="1" value="5" placeholder="Số tờ áp phích" />
-            <input id="team-status" class="form-control" value="Đã dán / Đã hỏi" placeholder="Trạng thái" />
-            <input id="team-note" class="form-control" placeholder="Ghi chú công khai" />
-            <input id="team-pin" class="form-control" type="password" placeholder="Mã PIN gia đình" required />
+        <form id="form-team-point" class="team-form" novalidate>
+          <p class="team-form-title">Nhập nhanh điểm dán áp phích hoặc cơ sở vừa hỏi (cần mã PIN gia đình)</p>
+          <div class="team-form-grid">
+            <div class="field">
+              <label class="field-label" for="team-nhom">Nhóm điểm</label>
+              <select id="team-nhom" class="field-input">
+                <option value="AP_PHICH">Áp phích đã dán</option>
+                <option value="TRUC_RA">Điểm / trục đã rà</option>
+                <option value="DIEM_BAN">Cơ sở thú cưng / điểm bán</option>
+                <option value="THU_Y">Phòng khám thú y</option>
+                <option value="MANH_MOI">Manh mối đã xác minh</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="team-title">Tên công khai</label>
+              <input id="team-title" class="field-input" placeholder="Tránh số nhà nhạy cảm" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="team-area">Tuyến phố / phường</label>
+              <input id="team-area" class="field-input" placeholder="VD: Thanh Nhàn, Hai Bà Trưng" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="team-coords">Tọa độ hoặc link Maps</label>
+              <input id="team-coords" class="field-input tnum" placeholder="21.0045, 105.8561 hoặc link GMaps" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="team-qty">Số tờ áp phích</label>
+              <input id="team-qty" class="field-input tnum" type="number" min="1" value="5" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="team-status">Trạng thái</label>
+              <input id="team-status" class="field-input" value="Đã dán / Đã hỏi" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="team-note">Ghi chú công khai</label>
+              <input id="team-note" class="field-input" placeholder="Ghi chú ngắn" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="team-pin">Mã PIN gia đình</label>
+              <input id="team-pin" class="field-input" type="password" autocomplete="off" placeholder="Nhập mã PIN" required />
+            </div>
           </div>
-          <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="team-form-actions">
             <button type="submit" class="btn btn-primary">Lưu vào bản đồ</button>
             <a href="?" class="btn btn-outline">Về giao diện công khai</a>
           </div>
-          <div id="team-submit-result" class="status-banner hidden"></div>
+          <div id="team-submit-result" class="status-banner hidden" aria-live="polite"></div>
         </form>
       </section>
 
-      <!-- MODULE 1: 5 KPI CARDS -->
-      <section class="kpi-grid">
-        <div class="kpi-card highlight">
-          <div class="kpi-label">Thời gian tìm kiếm</div>
-          <div id="kpi-days" class="kpi-value">Ngày 4</div>
-          <div id="kpi-days-sub" class="kpi-sub">Từ 11:00 ngày 13/12/2026</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Áp phích đã dán</div>
-          <div id="kpi-posters" class="kpi-value">—</div>
-          <div class="kpi-sub">Cột điện, trà đá, ngõ xóm</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Điểm bán / Thú y</div>
-          <div id="kpi-shops" class="kpi-value">—</div>
-          <div class="kpi-sub">Điểm cố định & chợ phiên ÂL</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Chiến dịch đang chạy</div>
-          <div id="kpi-campaigns" class="kpi-value">6</div>
-          <div class="kpi-sub">Ads, quét 4h, cộng đồng, thực địa</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Bài cộng đồng đã rà</div>
-          <div id="kpi-scanned" class="kpi-value">261+</div>
-          <div id="data-source-note" class="kpi-sub">Đang đồng bộ Google Sheets...</div>
+      <!-- PILLAR 1: NHẬN DẠNG BÉ THỎ -->
+      <section id="nhan-dang" class="section-tho">
+        <h2 class="section-title">Nhận dạng bé Thỏ</h2>
+        <div class="tho-diptych">
+          <div class="tho-media">
+            <figure class="photo-lead">
+              <img src="./assets/images/tho-harness.jpg" width="900" height="675" fetchpriority="high" alt="Bé Corgi Thỏ đeo đai ngực đỏ và rọ mõm nhựa" />
+              <figcaption class="photo-cap">Ảnh thực tế lúc lạc: Đeo đai ngực đỏ và rọ mõm nhựa hồng nhạt</figcaption>
+            </figure>
+            <div class="photo-pair">
+              <figure class="photo-sub">
+                <img src="./assets/images/tho-face.jpg" width="600" height="600" loading="lazy" alt="Cận mặt bé Thỏ có sọc trắng mảnh thẳng giữa trán" />
+                <figcaption class="photo-cap">Sọc trắng mảnh giữa trán, mắt nâu</figcaption>
+              </figure>
+              <figure class="photo-sub">
+                <img src="./assets/images/tho-top.jpg" width="600" height="600" loading="lazy" alt="Bé Thỏ nhìn từ trên xuống với bờm trắng kín 360 độ và đuôi cụt tròn" />
+                <figcaption class="photo-cap">Bờm trắng kín 360° · Đuôi cụt tròn</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="tho-specs">
+            <dl class="spec-sheet tnum">
+              <dt>Tên gọi</dt>
+              <dd>Thỏ</dd>
+
+              <dt>Giống &amp; tuổi</dt>
+              <dd>Pembroke Welsh Corgi · Cái · 7–8 tuổi</dd>
+
+              <dt>Bộ lông &amp; đuôi</dt>
+              <dd>Vàng kem — bờm trắng kín 360° · Sọc trắng mảnh giữa trán · Đuôi cụt tròn</dd>
+
+              <dt>Trang bị lúc lạc</dt>
+              <dd>Đai ngực màu đỏ + rọ mõm nhựa hồng nhạt/be</dd>
+
+              <dt>Khu vực tìm</dt>
+              <dd>Công viên Võ Thị Sáu — Thanh Nhàn — Minh Khai — Tam Trinh — Lĩnh Nam</dd>
+            </dl>
+
+            <div class="protocol-block">
+              <h3 class="protocol-title">Ba việc cần làm ngay khi nhìn thấy bé</h3>
+              <ol class="protocol-list">
+                <li>
+                  <span class="protocol-num tnum">01</span>
+                  <span><strong>Đừng chạy đuổi</strong> — Bé hoảng sẽ lao ra đường lớn nhiều xe cộ.</span>
+                </li>
+                <li>
+                  <span class="protocol-num tnum">02</span>
+                  <span><strong>Chụp ảnh từ xa và ghi nhớ hướng chạy</strong> — Giữ tầm mắt an toàn.</span>
+                </li>
+                <li>
+                  <span class="protocol-num tnum">03</span>
+                  <span><strong>Báo GPS hoặc gọi ngay Hiếu <a href="tel:0348260064">0348 260 064</a></strong> — Gia đình trực 24/24 và xin hậu tạ xứng đáng.</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#bao-tin" id="btn-jump-report">Báo vị trí GPS</a>
+              <a class="btn btn-outline" href="tel:0348260064">Gọi 0348 260 064</a>
+              <a class="btn btn-outline" href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- MODULE 2 (MAP) & MODULE 3 (GALLERY + FLOW 4) -->
-      <section class="main-grid">
-        <!-- LEFT COLUMN: INTERACTIVE MAP -->
-        <div class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">🗺️ Bản đồ Theo dõi Tìm kiếm • Hà Nội</h2>
-            <span id="map-panel-hint" style="font-size:12.5px;font-weight:700;color:#D93829;"></span>
-          </div>
+      <!-- PILLAR 2: CÁC ĐIỂM ĐIỀU PHỐI & BẢN ĐỒ RÀ SOÁT -->
+      <section id="diem-dieu-phoi" class="section-map">
+        <h2 class="section-title">Các điểm điều phối và bản đồ rà soát</h2>
 
-          <div class="filter-pills">
-            <button class="pill active" type="button" data-filter="ALL">✓ Tất cả</button>
-            <button class="pill" type="button" data-filter="AP_PHICH">🔴 Áp phích</button>
-            <button class="pill" type="button" data-filter="DIEM_BAN">🟣 Nơi bán / Thú y / Chợ</button>
-            <button class="pill" type="button" data-filter="MANH_MOI">🔵 Trục rà & Manh mối</button>
+        <div class="stat-strip tnum">
+          <div class="stat-cell">
+            <span class="stat-label">Ngày tìm kiếm</span>
+            <strong id="kpi-days" class="stat-val">Ngày 4</strong>
+            <span id="kpi-days-sub" class="stat-sub">Từ 11:00 ngày 13/12/2026</span>
           </div>
+          <div class="stat-cell">
+            <span id="kpi-posters-label" class="stat-label">Điểm rà &amp; áp phích</span>
+            <strong id="kpi-posters" class="stat-val">—</strong>
+            <span id="kpi-posters-sub" class="stat-sub">Tuyến thực địa &amp; cột điện</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Điểm bán &amp; chợ</span>
+            <strong id="kpi-shops" class="stat-val">—</strong>
+            <span class="stat-sub">Điểm cố định &amp; chợ phiên ÂL</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Bài FB đã rà</span>
+            <strong id="kpi-scanned" class="stat-val">261+</strong>
+            <span class="stat-sub">Hội nhóm &amp; cứu trợ HN</span>
+          </div>
+        </div>
+        <p id="data-source-note" class="data-note">Đang đồng bộ Google Sheets...</p>
 
+        <div class="filter-strip" role="group" aria-label="Lọc điểm bản đồ">
+          <button class="pill active" type="button" data-filter="ALL">Tất cả</button>
+          <button class="pill" type="button" data-filter="MANH_MOI">Tuyến đã rà</button>
+          <button class="pill" type="button" data-filter="DIEM_BAN">Điểm bán &amp; Chợ</button>
+          <button class="pill" type="button" data-filter="AP_PHICH">Áp phích</button>
+        </div>
+
+        <div class="map-shell">
+          <p id="map-panel-hint" class="map-hint" aria-live="polite"></p>
           <div id="map"></div>
-
           <div class="map-legend">
-            <span class="legend-item"><span class="dot" style="background:#D93829;"></span> Tâm lạc (CV Võ Thị Sáu)</span>
-            <span class="legend-item"><span class="dot" style="background:#F06418;"></span> Cụm áp phích (vòng cam 1.5km)</span>
-            <span class="legend-item"><span class="dot" style="background:#7C3AED;"></span> Điểm bán / Thú y / Chợ phiên</span>
-            <span class="legend-item"><span class="dot" style="background:#2563EB;"></span> Tuyến rà sáng sớm</span>
-            <span class="legend-item"><span class="dot" style="background:#059669;"></span> Manh mối xác minh</span>
+            <span class="legend-item"><span class="dot dot--origin" aria-hidden="true"></span> Tâm lạc (CV Võ Thị Sáu)</span>
+            <span class="legend-item"><span class="dot dot--poster" aria-hidden="true"></span> Cụm áp phích (vòng 1.5km)</span>
+            <span class="legend-item"><span class="dot dot--shop" aria-hidden="true"></span> Điểm bán / Thú y / Chợ phiên</span>
+            <span class="legend-item"><span class="dot dot--route" aria-hidden="true"></span> Tuyến rà sáng sớm</span>
+            <span class="legend-item"><span class="dot dot--clue" aria-hidden="true"></span> Manh mối xác minh</span>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: SAFE BIOMETRIC GALLERY + FLOW 4 PRIVATE CONTACT -->
-        <div class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">🐶 Thư viện Nhận dạng Bé Thỏ (Ảnh thật)</h2>
-            <button id="btn-open-gps-panel" class="btn btn-primary" type="button">📍 Gửi GPS</button>
-          </div>
-
-          <div class="photo-stack">
-            <div class="photo-card wide">
-              <img src="./assets/images/tho-harness.jpg" alt="Bé Thỏ đeo đai ngực đỏ và rọ mõm nhựa" />
-              <div class="photo-caption">Ảnh lúc lạc: Đeo ĐAI ĐỎ & RỌ MÕM NHỰA</div>
+        <div class="coord-grid">
+          <div class="timeline-sheet">
+            <div class="sheet-head">
+              <h3>Nhật ký điểm rà &amp; Chợ phiên trọng điểm</h3>
             </div>
-            <div class="photo-card">
-              <img src="./assets/images/tho-face.jpg" alt="Cận mặt bé Thỏ sọc trắng thẳng giữa trán" />
-              <div class="photo-caption">Sọc trắng mảnh & mắt nâu</div>
+            <div id="timeline-list" class="timeline"></div>
+          </div>
+
+          <div class="campaign-sheet">
+            <div class="sheet-head">
+              <h3>Chiến dịch đang triển khai</h3>
+              <a href="https://web.facebook.com/profile.php?id=61597375510923" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Mở Fanpage</a>
             </div>
-            <div class="photo-card">
-              <img src="./assets/images/tho-top.jpg" alt="Bờm trắng 360 độ và lưng vàng kem đều" />
-              <div class="photo-caption">Bờm trắng 360° • Đuôi cụt</div>
-            </div>
-          </div>
-
-          <div class="trait-tags">
-            <span class="trait-tag">Giống cái • 7–8 tuổi</span>
-            <span class="trait-tag">Đai ngực đỏ & rọ mõm nhựa</span>
-            <span class="trait-tag">Bờm trắng kín 360°</span>
-            <span class="trait-tag">Lưng vàng kem (không pha đen)</span>
-            <span class="trait-tag">Đuôi cụt tròn</span>
-          </div>
-
-          <div class="alert-steps">
-            <div class="alert-steps-title">⚠️ 3 VIỆC CẦN LÀM NGAY KHI NHÌN THẤY BÉ:</div>
-            <ol>
-              <li><strong>KHÔNG CHẠY ĐUỔI:</strong> Bé hoảng sẽ lao ra đường lớn nhiều xe cộ (Thanh Nhàn, Minh Khai, Tam Trinh).</li>
-              <li><strong>CHỤP ẢNH TỪ XA & BÁO GPS:</strong> Bấm nút cam gửi vị trí hoặc quan sát hướng bé chạy.</li>
-              <li><strong>GỌI / ZALO HIẾU NGAY:</strong> <a href="tel:0348260064"><strong>0348 260 064</strong></a> (trực 24/24).</li>
-            </ol>
-          </div>
-
-          <!-- FLOW 4 PRIVATE NEGOTIATION / REWARD BOX (NO GPS) -->
-          <div class="private-card">
-            <h3>🤝 Đang giữ bé hoặc muốn liên hệ riêng thỏa thuận hậu tạ?</h3>
-            <p>Gia đình nuôi Thỏ gần 8 năm nên rất thương bé. Nếu bạn đang giữ hộ hoặc đã lỡ mua lại, xin hãy nhắn kín để hai bên <strong>thỏa thuận riêng chi phí chuộc lại & hậu tạ thiện chí</strong>. <strong>Không cần bật GPS • Bảo mật danh tính 100%.</strong></p>
-            <button id="btn-open-private-card" class="btn btn-teal" style="width:100%;" type="button">🔒 Liên hệ riêng & Thỏa thuận hậu tạ (Không cần GPS)</button>
+            <div id="campaigns-list" class="campaign-list"></div>
           </div>
         </div>
       </section>
 
-      <!-- LOWER SECTION: CAMPAIGNS + FIELD TIMELINE -->
-      <section class="lower-grid">
-        <div class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">📣 Chiến dịch đang triển khai song song</h2>
-            <a href="https://web.facebook.com/profile.php?id=61597375510923" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Mở Fanpage</a>
+      <!-- PILLAR 3: BÁO TIN VÀ GỬI VỊ TRÍ NHANH -->
+      <section id="bao-tin" class="section-report">
+        <h2 class="section-title">Báo tin và gửi vị trí nhanh</h2>
+        <div class="report-shell">
+          <div class="report-intro">
+            <p class="report-pledge">
+              Nếu nhìn thấy bé ngoài đường hoặc đang giữ hộ bé an toàn, xin nhắn trực tiếp cho anh Hiếu (0348 260 064). Gia đình xin hậu tạ xứng đáng và giữ kín thông tin người báo.
+            </p>
+            <div class="gps-bar">
+              <button id="btn-get-gps" class="btn btn-primary" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                  <circle cx="12" cy="12" r="7" />
+                </svg>
+                <span>Lấy GPS hiện tại</span>
+              </button>
+              <button id="btn-pick-on-map" class="btn btn-outline" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+                  <circle cx="12" cy="11" r="2" />
+                </svg>
+                <span>Chạm trên bản đồ</span>
+              </button>
+            </div>
+            <div id="gps-status-box" class="gps-box" aria-live="polite">
+              Bấm lấy GPS hiện tại hoặc chạm chọn điểm trực tiếp trên bản đồ phía trên.
+            </div>
           </div>
-          <div id="campaigns-list" class="campaign-list"></div>
-        </div>
 
-        <div class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">🕒 Nhật ký điểm rà & Chợ phiên trọng điểm</h2>
-          </div>
-          <div id="timeline-list" class="timeline"></div>
+          <form id="form-gps" class="report-form" novalidate>
+            <div class="coord-inputs">
+              <div class="field">
+                <label class="field-label" for="gps-lat">Vĩ độ (Lat)</label>
+                <input id="gps-lat" class="field-input tnum" inputmode="decimal" placeholder="VD: 21.0045" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="gps-lng">Kinh độ (Lng)</label>
+                <input id="gps-lng" class="field-input tnum" inputmode="decimal" placeholder="VD: 105.8561" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="gps-state">Tình trạng lúc thấy bé</label>
+              <select id="gps-state" class="field-input">
+                <option value="Vừa thấy chạy qua ngoài đường">Vừa thấy chạy qua ngoài đường</option>
+                <option value="Đang đi lang thang một mình">Đang đi lang thang một mình</option>
+                <option value="Thấy người khác dắt / bế">Thấy người khác dắt / bế</option>
+                <option value="Đang giữ hộ bé an toàn — muốn trao đổi riêng">Đang giữ hộ bé an toàn — muốn trao đổi riêng</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="gps-direction">Địa điểm và hướng bé di chuyển <span aria-hidden="true">*</span></label>
+              <input id="gps-direction" class="field-input" aria-required="true" aria-describedby="gps-direction-msg" placeholder="VD: Ngã tư Kim Ngưu — Thanh Nhàn, hướng Tam Trinh" />
+              <p id="gps-direction-msg" class="field-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="gps-phone">SĐT hoặc Zalo liên hệ lại (tùy chọn)</label>
+              <input id="gps-phone" class="field-input" type="tel" inputmode="tel" placeholder="VD: 09xx xxx xxx" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="gps-note">Ghi chú thêm</label>
+              <textarea id="gps-note" class="field-input" rows="2" placeholder="VD: Bé vẫn đeo đai đỏ…"></textarea>
+            </div>
+
+            <button id="btn-submit-gps" type="submit" class="btn btn-primary btn-lg">Gửi vị trí cho anh Hiếu</button>
+            <div id="gps-submit-result" class="status-banner hidden" aria-live="polite"></div>
+          </form>
         </div>
       </section>
     </main>
 
-    <!-- MOBILE STICKY BOTTOM BAR -->
-    <div class="mobile-sticky-cta no-print">
-      <a href="tel:0348260064" class="btn btn-primary">📞 GỌI 0348 260 064</a>
-      <button id="btn-open-gps-mobile" class="btn btn-teal" type="button">📍 BÁO GPS / HẬU TẠ</button>
-    </div>
+    <footer class="foot-mast no-print">
+      <div class="container foot-inner">
+        <span class="foot-wordmark">TÌM BÉ THỎ · HÀ NỘI</span>
+        <a class="foot-hotline tnum" href="tel:0348260064">Hiếu — 0348 260 064</a>
+        <nav class="foot-links" aria-label="Chế độ hỗ trợ">
+          <a class="foot-link" href="?mode=poster">Poster 20h</a>
+          <span aria-hidden="true">·</span>
+          <a class="foot-link" href="?mode=flyer">Tờ rơi A4</a>
+          <span aria-hidden="true">·</span>
+          <a class="foot-link" href="?mode=team">Điều phối gia đình</a>
+        </nav>
+      </div>
+    </footer>
+
+    <aside class="cta-sticky no-print" aria-label="Liên hệ nhanh">
+      <a href="tel:0348260064" class="btn btn-primary">Gọi 0348 260 064</a>
+      <a href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Zalo</a>
+      <button id="btn-sticky-report" class="btn btn-outline" type="button">Báo GPS</button>
+    </aside>
   </div>
 
   <!-- ================= POSTER MODE (?mode=poster) ================= -->
   <div id="poster-view" class="hidden">
     <div class="mode-toolbar no-print">
-      <button id="btn-download-poster" class="btn btn-primary" type="button">⬇ Tải ảnh Poster PNG (1080×1350)</button>
-      <button id="btn-copy-caption" class="btn btn-zalo" type="button">📋 Copy Caption Fanpage 20:00</button>
-      <a href="?" class="btn btn-outline">← Quay lại bản đồ</a>
-      <span id="poster-copy-status" style="font-size:13px;font-weight:700;color:#FDE68A;"></span>
+      <button id="btn-download-poster" class="btn btn-primary" type="button">Tải ảnh Poster PNG (1080×1350)</button>
+      <button id="btn-copy-caption" class="btn btn-zalo" type="button">Copy Caption Fanpage 20:00</button>
+      <a href="?" class="btn btn-outline">Quay lại bản đồ</a>
+      <span id="poster-copy-status" class="toolbar-status" aria-live="polite"></span>
     </div>
 
     <div class="poster-stage">
       <div id="poster-capture" class="poster-canvas">
         <div class="poster-head">
-          <h1 id="poster-title">BÁO CÁO NGÀY 4 • TÌM BÉ THỎ</h1>
-          <p id="poster-route">📍 Trục Thanh Nhàn – Minh Khai – Tam Trinh – Lĩnh Nam</p>
+          <h1 id="poster-title">BÁO CÁO NGÀY 4 · TÌM BÉ THỎ</h1>
+          <p id="poster-route">Trục Thanh Nhàn – Minh Khai – Tam Trinh – Lĩnh Nam</p>
         </div>
 
         <div class="poster-body">
           <div class="poster-photos">
             <div class="poster-photo-box">
               <img src="./assets/images/tho-face.jpg" crossorigin="anonymous" alt="Ảnh cận mặt bé Thỏ" />
-              <div class="poster-photo-cap">Corgi cái 7–8 tuổi • Sọc trắng mảnh giữa trán • Đuôi cụt</div>
+              <div class="poster-photo-cap">Corgi cái 7–8 tuổi · Sọc trắng mảnh giữa trán · Đuôi cụt</div>
             </div>
             <div class="poster-photo-box">
               <img src="./assets/images/tho-harness.jpg" crossorigin="anonymous" alt="Bé Thỏ đeo đai đỏ và rọ mõm nhựa" />
-              <div class="poster-photo-cap">Khi đi lạc đeo ĐAI NGỰC ĐỎ & RỌ MÕM NHỰA</div>
+              <div class="poster-photo-cap">Khi đi lạc đeo ĐAI NGỰC ĐỎ &amp; RỌ MÕM NHỰA</div>
             </div>
           </div>
 
           <div class="poster-stats-col">
             <div class="poster-route-card">
-              <div style="font-size:20px;font-weight:900;color:#13294B;margin-bottom:8px;">TRỤC TÌM KIẾM TRỌNG ĐIỂM</div>
-              <div style="font-size:18px;color:#374151;line-height:1.5;">
+              <div class="poster-route-heading">TRỤC TÌM KIẾM TRỌNG ĐIỂM</div>
+              <div class="poster-route-copy">
                 Công viên Võ Thị Sáu → Thanh Nhàn → Kim Ngưu → Minh Khai → Tam Trinh → Đền Lừ → Lĩnh Nam
               </div>
-              <div style="margin-top:10px;padding:10px 12px;background:#FEF2F2;border-radius:10px;color:#B91C1C;font-weight:800;font-size:17px;">
-                ⚠️ Đừng đuổi bé • Chụp ảnh từ xa & gọi ngay!
+              <div class="poster-route-alert">
+                Đừng đuổi bé · Chụp ảnh từ xa và gọi ngay!
               </div>
             </div>
 
-            <div class="poster-kpi-grid">
+            <div class="poster-kpi-grid tnum">
               <div class="poster-kpi">
                 <div id="poster-posters" class="num">—</div>
-                <div class="lbl">Áp phích đã dán</div>
+                <div id="poster-posters-label" class="lbl">Điểm rà &amp; áp phích</div>
               </div>
               <div class="poster-kpi">
                 <div id="poster-shops" class="num">—</div>
-                <div class="lbl">Điểm bán & Chợ</div>
+                <div class="lbl">Điểm bán &amp; Chợ</div>
               </div>
               <div class="poster-kpi">
                 <div id="poster-campaigns" class="num">6</div>
@@ -286,12 +394,12 @@
 
         <div class="poster-foot">
           <div>
-            <div style="font-size:20px;font-weight:700;opacity:0.95;">GIA ĐÌNH XIN HẬU TẠ & GIỮ KÍN THÔNG TIN</div>
+            <div class="poster-foot-sub">GIA ĐÌNH XIN HẬU TẠ &amp; GIỮ KÍN THÔNG TIN</div>
             <div class="poster-hotline">GỌI / ZALO HIẾU: 0348 260 064</div>
           </div>
           <div class="poster-qr-wrap">
             <div id="poster-qr"></div>
-            <div style="font-size:15px;font-weight:800;max-width:130px;line-height:1.3;">QUÉT XEM BẢN ĐỒ & BÁO VỊ TRÍ</div>
+            <div class="poster-qr-label">QUÉT XEM BẢN ĐỒ &amp; BÁO VỊ TRÍ</div>
           </div>
         </div>
       </div>
@@ -301,18 +409,18 @@
   <!-- ================= FLYER MODE (?mode=flyer) ================= -->
   <div id="flyer-view" class="hidden">
     <div class="mode-toolbar no-print">
-      <button id="btn-print-flyer" class="btn btn-primary" type="button">🖨️ In tờ rơi A4 (Cmd+P)</button>
-      <a href="?" class="btn btn-outline">← Quay lại bản đồ</a>
+      <button id="btn-print-flyer" class="btn btn-primary" type="button">In tờ rơi A4 (Cmd+P)</button>
+      <a href="?" class="btn btn-outline">Quay lại bản đồ</a>
     </div>
 
     <div class="flyer-sheet">
-      <div id="flyer-found-override" class="found-banner hidden" style="margin:0 0 14px;">
-        <h1>🎉 ĐÃ TÌM THẤY BÉ THỎ — XIN CẢM ƠN BÀ CON!</h1>
+      <div id="flyer-found-override" class="found-banner hidden">
+        <h2>ĐÃ TÌM THẤY BÉ THỎ — XIN CẢM ƠN BÀ CON!</h2>
       </div>
 
       <div class="flyer-banner">
         <h1>TÌM CHÓ CORGI LẠC — GIA ĐÌNH XIN HẬU TẠ CAO</h1>
-        <div style="font-size:18px;font-weight:700;margin-top:4px;">Lạc lúc 11h ngày 13/12/2026 quanh Công viên Võ Thị Sáu, Thanh Nhàn, Hà Nội</div>
+        <div class="flyer-banner-sub">Lạc lúc 11:00 ngày 13/12/2026 quanh Công viên Võ Thị Sáu, Thanh Nhàn, Hà Nội</div>
       </div>
 
       <div class="flyer-photos">
@@ -321,127 +429,25 @@
       </div>
 
       <div class="flyer-traits">
-        <div style="font-weight:900;font-size:19px;color:#13294B;margin-bottom:6px;">🐶 ĐẶC ĐIỂM NHẬN DẠNG BÉ "THỎ":</div>
-        <ul style="margin:0;padding-left:20px;line-height:1.6;">
+        <div class="flyer-traits-title">ĐẶC ĐIỂM NHẬN DẠNG BÉ "THỎ":</div>
+        <ul>
           <li><strong>Pembroke Welsh Corgi cái, 7–8 tuổi</strong>, chân ngắn, <strong>đuôi cụt tròn</strong>.</li>
           <li>Lông vàng trắng, <strong>bờm trắng kín quanh cổ</strong>, có sọc trắng mảnh thẳng giữa trán.</li>
           <li><strong>Khi đi lạc có đeo ĐAI NGỰC ĐỎ và RỌ MÕM NHỰA</strong> (hình bên trái).</li>
-          <li><strong>Lưu ý:</strong> Nếu thấy bé xin <strong>đừng chạy đuổi</strong>, hãy chụp ảnh & báo vị trí giúp gia đình. Ai đang giữ hộ hoặc mua lại xin liên hệ kín để nhận <strong>chi phí hậu tạ & chuộc lại xứng đáng</strong>.</li>
+          <li><strong>Lưu ý:</strong> Nếu thấy bé xin <strong>đừng chạy đuổi</strong>, hãy chụp ảnh &amp; báo vị trí giúp gia đình. Ai đang giữ hộ hoặc mua lại xin liên hệ trực tiếp để nhận <strong>chi phí hậu tạ &amp; chuộc lại xứng đáng</strong>.</li>
         </ul>
       </div>
 
       <div class="flyer-footer">
         <div>
-          <div style="font-size:18px;font-weight:700;color:#FCD34D;">LIÊN HỆ 24/24 (BẢO MẬT THÔNG TIN)</div>
-          <div style="font-size:38px;font-weight:900;letter-spacing:0.02em;">GỌI / ZALO: 0348 260 064</div>
-          <div style="font-size:15px;">Anh Hiếu • Quét mã QR bên cạnh để xem bản đồ & nhắn tin riêng</div>
+          <div class="flyer-footer-eyebrow">LIÊN HỆ 24/24 (BẢO MẬT THÔNG TIN)</div>
+          <div class="flyer-footer-hotline">GỌI / ZALO: 0348 260 064</div>
+          <div class="flyer-footer-sub">Anh Hiếu · Quét mã QR bên cạnh để xem bản đồ &amp; nhắn tin trực tiếp</div>
         </div>
-        <div style="background:#fff;padding:8px;border-radius:10px;">
+        <div class="flyer-qr-box">
           <div id="flyer-qr"></div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL FLOW 1: BÁO GPS 1 CHẠM ================= -->
-  <div id="modal-gps" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>📍 Báo vừa thấy bé Thỏ (Gửi vị trí GPS)</h2>
-        <button id="btn-close-gps" class="modal-close" type="button">✕</button>
-      </div>
-      <div class="gps-box" id="gps-status-box">
-        Bấm nút bên dưới để tự lấy vị trí hiện tại, hoặc chạm thẳng lên bản đồ chỗ bạn nhìn thấy bé.
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-        <button id="btn-get-gps" class="btn btn-primary" type="button">📡 Lấy GPS hiện tại</button>
-        <button id="btn-pick-on-map" class="btn btn-outline" type="button">👆 Chạm chọn trên bản đồ</button>
-      </div>
-      <form id="form-gps">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div class="form-group">
-            <label for="gps-lat">Vĩ độ (Lat)</label>
-            <input id="gps-lat" class="form-control" placeholder="VD: 21.0045" />
-          </div>
-          <div class="form-group">
-            <label for="gps-lng">Kinh độ (Lng)</label>
-            <input id="gps-lng" class="form-control" placeholder="VD: 105.8561" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="gps-state">Tình trạng lúc nhìn thấy</label>
-          <select id="gps-state" class="form-control">
-            <option value="Vừa thấy chạy qua ngoài đường">Vừa thấy chạy qua ngoài đường</option>
-            <option value="Đang đi lang thang một mình">Đang đi lang thang một mình</option>
-            <option value="Thấy người khác dắt / bế">Thấy người khác dắt / bế</option>
-            <option value="Đang giữ hộ bé tạm thời">Đang giữ hộ bé tạm thời</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="gps-direction">Địa điểm cụ thể & hướng di chuyển</label>
-          <input id="gps-direction" class="form-control" placeholder="VD: Ngõ 100 Kim Ngưu, chạy về phía Tam Trinh..." required />
-        </div>
-        <div class="form-group">
-          <label for="gps-phone">SĐT / Zalo để anh Hiếu hỏi đường ngay (tùy chọn)</label>
-          <input id="gps-phone" class="form-control" placeholder="VD: 09xx..." />
-        </div>
-        <div class="form-group">
-          <label for="gps-note">Mô tả thêm (còn đeo đai đỏ / rọ mõm không?)</label>
-          <textarea id="gps-note" class="form-control" rows="2" placeholder="VD: Vẫn đeo đai đỏ..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">🚀 Gửi vị trí khẩn cho anh Hiếu</button>
-      </form>
-      <div id="gps-submit-result" class="status-banner hidden"></div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL FLOW 4: LIÊN HỆ RIÊNG HẬU TẠ (ZERO GPS) ================= -->
-  <div id="modal-private" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>🤝 Liên hệ riêng & Thỏa thuận hậu tạ</h2>
-        <button id="btn-close-private" class="modal-close" type="button">✕</button>
-      </div>
-      <div class="privacy-box">
-        <strong>🔒 Cam kết bảo mật 100% từ gia đình Hiếu:</strong>
-        <ul style="margin:6px 0 0;padding-left:18px;">
-          <li>Trang này <strong>KHÔNG bật và KHÔNG thu thập tọa độ GPS</strong>.</li>
-          <li>Tin nhắn chỉ đi thẳng vào máy cá nhân của anh Hiếu, <strong>không hiển thị lên bản đồ công khai</strong>.</li>
-          <li>Gia đình chỉ mong đón Thỏ (đã sống cùng nhà gần 8 năm) về bình an; sẵn sàng <strong>thương lượng riêng chi phí chuộc lại / hậu tạ thiện chí</strong>, tuyệt đối không làm khó hay hỏi nguồn gốc.</li>
-        </ul>
-      </div>
-      <form id="form-private">
-        <div class="form-group">
-          <label for="priv-channel">Bạn muốn gia đình liên hệ lại qua kênh nào?</label>
-          <select id="priv-channel" class="form-control">
-            <option value="Zalo">Nhắn / gọi kín qua Zalo</option>
-            <option value="Điện thoại trực tiếp">Gọi điện thoại trực tiếp</option>
-            <option value="Tin nhắn SMS">Nhắn tin SMS trước</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="priv-contact">SĐT hoặc tên/tài khoản Zalo của bạn *</label>
-          <input id="priv-contact" class="form-control" placeholder="Nhập SĐT hoặc Zalo để anh Hiếu nhắn riêng..." required />
-        </div>
-        <div class="form-group">
-          <label for="priv-status">Tình trạng hiện tại</label>
-          <select id="priv-status" class="form-control">
-            <option value="Đang giữ bé an toàn, muốn trao đổi nhận lại & hậu tạ">Đang giữ bé an toàn, muốn trao đổi nhận lại & hậu tạ</option>
-            <option value="Đã lỡ mua lại, muốn thỏa thuận chi phí chuộc lại">Đã lỡ mua lại, muốn thỏa thuận chi phí chuộc lại</option>
-            <option value="Biết chỗ / người đang giữ bé và muốn giới thiệu kín">Biết chỗ / người đang giữ bé và muốn giới thiệu kín</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="priv-offer">Mức chi phí hậu tạ mong muốn hoặc lời nhắn riêng</label>
-          <textarea id="priv-offer" class="form-control" rows="3" placeholder="VD: Gia đình cho xin số Zalo riêng trao đổi chi phí, bé vẫn khỏe mạnh..."></textarea>
-        </div>
-        <div class="form-group">
-          <label for="priv-calltime">Khung giờ tiện gọi Video 15 giây xác nhận bé</label>
-          <input id="priv-calltime" class="form-control" placeholder="VD: Gọi được ngay bây giờ / Sau 19h tối" />
-        </div>
-        <button type="submit" class="btn btn-teal btn-lg" style="width:100%;">🔒 Gửi kín cho riêng anh Hiếu (0348 260 064)</button>
-      </form>
-      <div id="priv-submit-result" class="status-banner hidden"></div>
     </div>
   </div>
 

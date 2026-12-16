@@ -1,61 +1,85 @@
 /**
- * Modals & Submissions:
- * - Flow 1: 1-Tap GPS / Map-Pick Sighting Report -> Apps Script / Zalo fallback
- * - Flow 4: Private Negotiation & Reward Contact (STRICTLY ZERO GPS collection)
+ * Sighting Report & Team Quick Point Interactions:
+ * - Inline GPS / Map-Pick Sighting Report (#bao-tin) -> Apps Script / SMS & Zalo fallback
+ * - 8-state validation on #gps-direction (blur first -> revalidate on input)
  * - Team Quick Point Entry (?mode=team)
  */
 (function (global) {
+  function scrollToSection(el, focusEl) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (focusEl && typeof focusEl.focus === "function") {
+      try {
+        focusEl.focus({ preventScroll: true });
+      } catch (_err) {
+        focusEl.focus();
+      }
+    }
+  }
+
   function initModals() {
     const cfg = global.THO_CONFIG;
-    const modalGps = document.getElementById("modal-gps");
-    const modalPriv = document.getElementById("modal-private");
+    const reportSection = document.getElementById("bao-tin");
+    const mapSection = document.getElementById("diem-dieu-phoi");
+    const mapEl = document.getElementById("map");
+    const gpsForm = document.getElementById("form-gps");
+    const directionInput = document.getElementById("gps-direction");
+    const directionMsg = document.getElementById("gps-direction-msg");
+    const submitBtn = document.getElementById("btn-submit-gps");
+    const statusBox = document.getElementById("gps-status-box");
+    const mapHint = document.getElementById("map-panel-hint");
 
-    function openGpsModal() {
-      modalGps.classList.remove("hidden");
+    let directionTouched = false;
+
+    function validateDirection() {
+      if (!directionInput || !directionMsg) return true;
+      const val = directionInput.value.trim();
+      if (!val) {
+        directionInput.setAttribute("aria-invalid", "true");
+        directionInput.dataset.state = "invalid";
+        directionMsg.textContent = "Bạn vui lòng ghi rõ tuyến đường hoặc khu vực vừa thấy bé.";
+        return false;
+      }
+      directionInput.removeAttribute("aria-invalid");
+      directionInput.dataset.state = "valid";
+      directionMsg.textContent = "";
+      return true;
     }
 
-    function closeGpsModal() {
-      modalGps.classList.add("hidden");
-      global.ThoMap.disableCoordinatePick();
+    if (directionInput) {
+      directionInput.addEventListener("blur", () => {
+        directionTouched = true;
+        validateDirection();
+      });
+
+      directionInput.addEventListener("input", () => {
+        if (directionTouched) {
+          validateDirection();
+        }
+      });
     }
 
-    function openPrivateModal() {
-      // Strictly NO geolocation calls here so holders feel 100% safe contacting privately.
-      modalPriv.classList.remove("hidden");
-    }
-
-    function closePrivateModal() {
-      modalPriv.classList.add("hidden");
-    }
-
-    ["btn-open-gps-top", "btn-open-gps-hero", "btn-open-gps-mobile", "btn-open-gps-panel"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("click", openGpsModal);
+    // Sticky CTA "Báo GPS" & Hero "Báo vị trí GPS" -> smooth scroll to #bao-tin and focus #gps-direction
+    document.getElementById("btn-sticky-report")?.addEventListener("click", () => {
+      scrollToSection(reportSection, directionInput);
     });
 
-    ["btn-open-private-top", "btn-open-private-card"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("click", openPrivateModal);
+    document.getElementById("btn-jump-report")?.addEventListener("click", (e) => {
+      if (reportSection) {
+        e.preventDefault();
+        scrollToSection(reportSection, directionInput);
+      }
     });
 
-    document.getElementById("btn-close-gps")?.addEventListener("click", closeGpsModal);
-    document.getElementById("btn-close-private")?.addEventListener("click", closePrivateModal);
-
-    modalGps?.addEventListener("click", (e) => {
-      if (e.target === modalGps) closeGpsModal();
-    });
-    modalPriv?.addEventListener("click", (e) => {
-      if (e.target === modalPriv) closePrivateModal();
-    });
-
-    // Flow 1: Get current device GPS
+    // Get current device GPS
     document.getElementById("btn-get-gps")?.addEventListener("click", () => {
-      const box = document.getElementById("gps-status-box");
+      if (!statusBox) return;
       if (!navigator.geolocation) {
-        box.textContent = "Trình duyệt không hỗ trợ GPS. Vui lòng chọn trực tiếp trên bản đồ hoặc nhập địa chỉ.";
+        statusBox.textContent =
+          "Trình duyệt không hỗ trợ GPS. Hãy bấm 'Chạm trên bản đồ' hoặc điền tên đường bên dưới.";
         return;
       }
-      box.textContent = "Đang xác định tọa độ GPS hiện tại...";
+      statusBox.textContent = "Đang xác định tọa độ GPS hiện tại...";
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const lat = pos.coords.latitude.toFixed(6);
@@ -63,31 +87,35 @@
           const acc = Math.round(pos.coords.accuracy || 0);
           document.getElementById("gps-lat").value = lat;
           document.getElementById("gps-lng").value = lng;
-          box.innerHTML = `✅ <strong>Đã lấy GPS (±${acc}m):</strong> ${lat}, ${lng} — <a href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noopener">Kiểm tra Maps</a>`;
+          statusBox.innerHTML = `<strong>Đã lấy GPS (±${acc}m):</strong> ${lat}, ${lng} — <a href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noopener noreferrer">Kiểm tra Maps</a>`;
           global.ThoMap.setPickedCoord(parseFloat(lat), parseFloat(lng));
         },
         () => {
-          box.textContent =
-            "⚠️ Bạn chưa bật GPS. Hãy bấm nút 'Chạm chọn trên bản đồ' hoặc điền tên đường/số nhà bên dưới.";
+          statusBox.textContent =
+            "Chưa bật quyền GPS trên trình duyệt. Hãy bấm 'Chạm trên bản đồ' hoặc điền tên đường bên dưới.";
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
     });
 
-    // Flow 1: Pick point directly on Leaflet map
+    // Pick point directly on Leaflet map
     document.getElementById("btn-pick-on-map")?.addEventListener("click", () => {
-      modalGps.classList.add("hidden");
-      const mapTitle = document.getElementById("map-panel-hint");
-      if (mapTitle) {
-        mapTitle.textContent = "👆 Chạm 1 điểm trên bản đồ chỗ bạn vừa thấy bé Thỏ...";
+      if (mapHint) {
+        mapHint.textContent = "Chạm 1 điểm trên bản đồ chỗ bạn vừa thấy bé Thỏ...";
       }
+      scrollToSection(mapEl || mapSection);
+
       global.ThoMap.enableCoordinatePick((lat, lng) => {
-        document.getElementById("gps-lat").value = lat.toFixed(6);
-        document.getElementById("gps-lng").value = lng.toFixed(6);
-        document.getElementById("gps-status-box").textContent = `✅ Đã ghim trên bản đồ: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
-        if (mapTitle) mapTitle.textContent = "";
+        const latStr = lat.toFixed(6);
+        const lngStr = lng.toFixed(6);
+        document.getElementById("gps-lat").value = latStr;
+        document.getElementById("gps-lng").value = lngStr;
+        if (statusBox) {
+          statusBox.textContent = `Đã ghim trên bản đồ: ${latStr}, ${lngStr}`;
+        }
+        if (mapHint) mapHint.textContent = "";
         global.ThoMap.disableCoordinatePick();
-        modalGps.classList.remove("hidden");
+        scrollToSection(reportSection, directionInput);
       });
     });
 
@@ -104,9 +132,25 @@
       return { sent: true, data: await res.json().catch(() => ({ ok: true })) };
     }
 
-    // Submit Flow 1 (GPS Sighting)
-    document.getElementById("form-gps")?.addEventListener("submit", async (e) => {
+    function buildBackupActionsHtml(smsBody) {
+      return `
+        <div class="status-actions">
+          <a class="btn btn-outline" href="sms:${cfg.CONTACT.phoneRaw}?&body=${smsBody}">Gửi SMS kèm tọa độ</a>
+          <a class="btn btn-outline" href="${cfg.CONTACT.zaloUrl}" target="_blank" rel="noopener noreferrer">Mở Zalo ${cfg.CONTACT.phoneRaw}</a>
+          <a class="btn btn-primary" href="tel:${cfg.CONTACT.phoneRaw}">Gọi ngay</a>
+        </div>
+      `;
+    }
+
+    // Submit GPS Sighting Report
+    gpsForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      directionTouched = true;
+      if (!validateDirection()) {
+        directionInput?.focus();
+        return;
+      }
+
       const resultEl = document.getElementById("gps-submit-result");
       const lat = document.getElementById("gps-lat").value.trim();
       const lng = document.getElementById("gps-lng").value.trim();
@@ -115,72 +159,52 @@
         tinh_trang: document.getElementById("gps-state").value,
         lat,
         lng,
-        huong_di_chuyen: document.getElementById("gps-direction").value.trim(),
+        huong_di_chuyen: directionInput ? directionInput.value.trim() : "",
         sdt_nguoi_bao: document.getElementById("gps-phone").value.trim(),
         mo_ta_them: document.getElementById("gps-note").value.trim(),
       };
 
-      const gmapsLink = lat && lng ? `https://www.google.com/maps?q=${lat},${lng}` : "(chưa kèm GPS)";
+      const gmapsLink =
+        lat && lng ? `https://www.google.com/maps?q=${lat},${lng}` : "(chưa kèm GPS)";
       const smsBody = encodeURIComponent(
-        `Bao tin be Tho: ${payload.tinh_trang}. Vi tri: ${gmapsLink}. Huong/Mo ta: ${payload.huong_di_chuyen} ${payload.mo_ta_them}`
+        `Bao tin be Tho: ${payload.tinh_trang}. Vi tri: ${gmapsLink}. Huong/Mo ta: ${payload.huong_di_chuyen} ${payload.mo_ta_them}`.trim()
       );
+      const backupActions = buildBackupActionsHtml(smsBody);
 
-      resultEl.className = "status-banner status-ok";
-      resultEl.classList.remove("hidden");
-      resultEl.textContent = "Đang gửi báo tin khẩn...";
-
-      try {
-        const res = await postToAppsScript(payload);
-        if (res.sent) {
-          resultEl.innerHTML = `✅ <strong>Đã gửi tin khẩn tới Zalo của ${cfg.CONTACT.ownerName}!</strong> Nếu có ảnh vừa chụp, bấm mở nhanh: <a href="${cfg.CONTACT.zaloUrl}" target="_blank" rel="noopener"><strong>Nhắn Zalo ${cfg.CONTACT.phoneRaw}</strong></a> hoặc <a href="tel:${cfg.CONTACT.phoneRaw}"><strong>Gọi ngay</strong></a>.`;
-        } else {
-          resultEl.innerHTML = `📋 <strong>Đã tạo sẵn nội dung vị trí!</strong> Bấm gửi ngay qua: <a href="sms:${cfg.CONTACT.phoneRaw}?&body=${smsBody}"><strong>Gửi SMS có kèm GPS</strong></a> • <a href="${cfg.CONTACT.zaloUrl}" target="_blank" rel="noopener"><strong>Mở Zalo ${cfg.CONTACT.phoneRaw}</strong></a> • <a href="tel:${cfg.CONTACT.phoneRaw}"><strong>Gọi ngay</strong></a>.`;
-        }
-      } catch (_err) {
-        resultEl.className = "status-banner status-warn";
-        resultEl.innerHTML = `⚠️ Kết nối tạm gián đoạn — vui lòng bấm gọi thẳng <a href="tel:${cfg.CONTACT.phoneRaw}"><strong>${cfg.CONTACT.phoneDisplay}</strong></a> hoặc gửi SMS tọa độ: <a href="sms:${cfg.CONTACT.phoneRaw}?&body=${smsBody}"><strong>Gửi SMS ngay</strong></a>.`;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.dataset.state = "loading";
       }
-    });
 
-    // Submit Flow 4 (Private Negotiation — NO GPS)
-    document.getElementById("form-private")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const resultEl = document.getElementById("priv-submit-result");
-      const contact = document.getElementById("priv-contact").value.trim();
-      if (!contact) {
-        resultEl.className = "status-banner status-warn";
+      if (resultEl) {
+        resultEl.className = "status-banner status-ok";
         resultEl.classList.remove("hidden");
-        resultEl.textContent = "Vui lòng nhập SĐT, Zalo hoặc cách liên hệ kín để gia đình gọi lại.";
-        return;
+        resultEl.textContent = "Đang gửi báo tin khẩn...";
       }
-
-      const payload = {
-        type: "private_negotiation",
-        kenh_lien_he: document.getElementById("priv-channel").value,
-        thong_tin_lien_he: contact,
-        tinh_trang_be: document.getElementById("priv-status").value,
-        de_xuat_hau_ta_loi_nhan: document.getElementById("priv-offer").value.trim(),
-        khung_gio_goi_15s: document.getElementById("priv-calltime").value.trim(),
-      };
-
-      resultEl.className = "status-banner status-ok";
-      resultEl.classList.remove("hidden");
-      resultEl.textContent = "Đang gửi thông tin vào kênh riêng tư...";
-
-      const smsPrivBody = encodeURIComponent(
-        `Lien he rieng thoa thuan hau ta be Tho (${payload.kenh_lien_he}: ${payload.thong_tin_lien_he}). Tinh trang: ${payload.tinh_trang_be}. Trao doi: ${payload.de_xuat_hau_ta_loi_nhan}`
-      );
 
       try {
         const res = await postToAppsScript(payload);
-        if (res.sent) {
-          resultEl.innerHTML = `🔒 <strong>Đã chuyển kín tới riêng anh ${cfg.CONTACT.ownerName}!</strong> Thông tin KHÔNG hiển thị lên bản đồ công khai và không kèm GPS. Anh ${cfg.CONTACT.ownerName} sẽ liên hệ lại kín theo ${payload.kenh_lien_he}.`;
-        } else {
-          resultEl.innerHTML = `🔒 <strong>Kênh trực tiếp kín 1-1:</strong> Bấm nhắn Zalo riêng <a href="${cfg.CONTACT.zaloUrl}" target="_blank" rel="noopener"><strong>Zalo ${cfg.CONTACT.phoneRaw}</strong></a> hoặc <a href="sms:${cfg.CONTACT.phoneRaw}?&body=${smsPrivBody}"><strong>Nhắn SMS riêng</strong></a> hoặc <a href="tel:${cfg.CONTACT.phoneRaw}"><strong>Gọi ${cfg.CONTACT.phoneDisplay}</strong></a>.`;
+        if (submitBtn) {
+          submitBtn.dataset.state = "success";
+          submitBtn.disabled = false;
+        }
+        if (resultEl) {
+          resultEl.className = "status-banner status-ok";
+          if (res.sent) {
+            resultEl.innerHTML = `<p class="status-text"><strong>Đã gửi tin khẩn tới Zalo của anh ${cfg.CONTACT.ownerName}.</strong> Nếu có ảnh vừa chụp, bạn có thể gửi thêm qua các kênh bên dưới:</p>${backupActions}`;
+          } else {
+            resultEl.innerHTML = `<p class="status-text"><strong>Đã tạo sẵn nội dung vị trí.</strong> Chọn kênh bên dưới để gửi ngay cho anh ${cfg.CONTACT.ownerName}:</p>${backupActions}`;
+          }
         }
       } catch (_err) {
-        resultEl.className = "status-banner status-warn";
-        resultEl.innerHTML = `🔒 Vui lòng nhắn trực tiếp vào <a href="${cfg.CONTACT.zaloUrl}" target="_blank" rel="noopener"><strong>Zalo ${cfg.CONTACT.phoneRaw}</strong></a> hoặc gọi <a href="tel:${cfg.CONTACT.phoneRaw}"><strong>${cfg.CONTACT.phoneDisplay}</strong></a> — gia đình cam kết giữ kín danh tính.`;
+        if (submitBtn) {
+          submitBtn.dataset.state = "success";
+          submitBtn.disabled = false;
+        }
+        if (resultEl) {
+          resultEl.className = "status-banner status-warn";
+          resultEl.innerHTML = `<p class="status-text">Kết nối tạm gián đoạn — vui lòng bấm một trong các kênh dự phòng bên dưới để báo ngay cho anh ${cfg.CONTACT.ownerName} (${cfg.CONTACT.phoneDisplay}):</p>${backupActions}`;
+        }
       }
     });
 
@@ -211,18 +235,20 @@
       try {
         const res = await postToAppsScript(payload);
         if (res.sent && res.data?.ok) {
-          resultEl.textContent = "✅ Đã lưu điểm mới vào Google Sheet! Tải lại trang sau vài giây để thấy ghim trên bản đồ.";
+          resultEl.textContent =
+            "Đã lưu điểm mới vào Google Sheet. Tải lại trang sau vài giây để thấy ghim trên bản đồ.";
           e.target.reset();
         } else if (!res.sent) {
           resultEl.className = "status-banner status-warn";
-          resultEl.textContent = "⚠️ Chưa cấu hình APPS_SCRIPT_WEBAPP_URL trong js/config.js (xem google-backend/SETUP-BACKEND.md).";
+          resultEl.textContent =
+            "Chưa cấu hình APPS_SCRIPT_WEBAPP_URL trong js/config.js (xem google-backend/SETUP-BACKEND.md).";
         } else {
           resultEl.className = "status-banner status-warn";
-          resultEl.textContent = `⚠️ Không ghi được: ${res.data?.error || "Sai mã PIN hoặc lỗi Apps Script"}`;
+          resultEl.textContent = `Không ghi được: ${res.data?.error || "Sai mã PIN hoặc lỗi Apps Script"}`;
         }
       } catch (err) {
         resultEl.className = "status-banner status-warn";
-        resultEl.textContent = `⚠️ Lỗi kết nối Apps Script: ${err.message}`;
+        resultEl.textContent = `Lỗi kết nối Apps Script: ${err.message}`;
       }
     });
   }

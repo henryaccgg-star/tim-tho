@@ -1,0 +1,39 @@
+{
+  "scanned_at": "2026-12-16",
+  "project": "tim-tho-tracker",
+  "framework": "vanilla-html-static-js",
+  "design_md": null,
+  "font_stack": {
+    "previous": "system stack (-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial)",
+    "introduced": "2+1 pairing: Bricolage Grotesque (display) + IBM Plex Sans (body) + JetBrains Mono (outlier)"
+  },
+  "palette": {
+    "previous": "legacy hex colors (#FAF7F2, #FFFFFF, #13294B, #F06418, #D93829) in css/style.css",
+    "introduced": "100% OKLCH Newsprint palette in tokens.css; zero inline color literals in css/style.css"
+  },
+  "motion": "motion-cut (no framer-motion, gsap, or motion libraries detected)",
+  "spacing": "4pt scale (--space-3xs through --space-3xl + --page-gutter)",
+  "assets": [
+    "assets/images/tho-harness.jpg",
+    "assets/images/tho-face.jpg",
+    "assets/images/tho-top.jpg"
+  ],
+  "preserved": [
+    "js/config.js",
+    "js/lunar.js",
+    "js/sheets.js",
+    "data/Points.csv",
+    "data/Campaigns.csv",
+    "data/DailySummary.csv",
+    "google-backend/*"
+  ],
+  "hallmark_plan": {
+    "genre": "editorial",
+    "macrostructure": "Split Studio",
+    "theme": "Newsprint",
+    "enrichment": "none",
+    "nav": "N6",
+    "footer": "Ft1",
+    "sticky_cta": "C4"
+  }
+}

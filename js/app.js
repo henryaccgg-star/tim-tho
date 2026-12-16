@@ -23,6 +23,8 @@
       .filter((p) => p.nhom === "AP_PHICH")
       .reduce((acc, p) => acc + p.soLuong, 0);
 
+    const autoRoutes = data.points.filter((p) => p.nhom === "TRUC_RA").length;
+
     const autoShops = data.points.filter(
       (p) => p.nhom === "DIEM_BAN" || p.nhom === "THU_Y" || p.nhom === "CHO_PHIEN"
     ).length;
@@ -36,7 +38,28 @@
       return s;
     };
 
-    const postersDisplay = pickCount(daily.ap_phich_dan, autoPosters);
+    const rawPosters = String(daily.ap_phich_dan || "").trim();
+    const isPostersAuto = !rawPosters || rawPosters.toLowerCase().startsWith("auto");
+    let postersDisplay;
+    let postersLabel;
+    let postersSub;
+
+    if (isPostersAuto) {
+      if (autoPosters > 0) {
+        postersDisplay = String(autoPosters);
+        postersLabel = "Áp phích đã dán";
+        postersSub = "Cột điện, trà đá, ngõ xóm";
+      } else {
+        postersDisplay = String(autoRoutes);
+        postersLabel = "Tuyến rà thực địa";
+        postersSub = "Đang bổ sung cụm áp phích";
+      }
+    } else {
+      postersDisplay = rawPosters;
+      postersLabel = "Áp phích đã dán";
+      postersSub = "Cột điện, trà đá, ngõ xóm";
+    }
+
     const shopsDisplay = pickCount(daily.diem_ban_thu_y, autoShops);
     const campaignsCount = pickCount(daily.chien_dich_chay, autoCampaigns);
     const scannedDisplay = String(daily.bai_da_quet || "261+").trim();
@@ -46,6 +69,8 @@
     return {
       daysLost,
       postersDisplay,
+      postersLabel,
+      postersSub,
       shopsDisplay,
       campaignsCount,
       scannedDisplay,
@@ -60,13 +85,13 @@
     list.innerHTML = campaigns
       .map((c) => {
         const linkHtml = c.lienKet
-          ? `<div style="margin-top:4px;"><a href="${escapeHtml(c.lienKet)}" target="_blank" rel="noopener" style="color:#F06418;font-weight:700;font-size:12px;">Mở kênh chiến dịch →</a></div>`
+          ? `<div class="campaign-link-wrap"><a class="campaign-link" href="${escapeHtml(c.lienKet)}" target="_blank" rel="noopener noreferrer">Mở kênh chiến dịch</a></div>`
           : "";
         return `
           <div class="campaign-item">
             <div>
               <div class="campaign-name">${escapeHtml(c.ten)}</div>
-              <div class="campaign-note">${escapeHtml(c.chiSo)} • Cập nhật: ${escapeHtml(c.capNhat)}</div>
+              <div class="campaign-note">${escapeHtml(c.chiSo)} · Cập nhật: ${escapeHtml(c.capNhat)}</div>
               <div class="campaign-note">${escapeHtml(c.ghiChu)}</div>
               ${linkHtml}
             </div>
@@ -84,12 +109,12 @@
     el.innerHTML = ordered
       .map((p) => {
         const gmaps = p.hasCoords
-          ? `<a href="https://www.google.com/maps?q=${p.lat},${p.lng}" target="_blank" rel="noopener" style="color:#0F766E;font-weight:700;">Maps →</a>`
+          ? `<a class="timeline-link" href="https://www.google.com/maps?q=${encodeURIComponent(p.lat)},${encodeURIComponent(p.lng)}" target="_blank" rel="noopener noreferrer">Maps</a>`
           : "";
         return `
           <div class="timeline-item">
             <div class="timeline-top">
-              <span>${escapeHtml(p.thoiGian)} • <strong>${escapeHtml(p.trangThai)}</strong></span>
+              <span>${escapeHtml(p.thoiGian)} · <strong>${escapeHtml(p.trangThai)}</strong></span>
               <span>${gmaps}</span>
             </div>
             <div class="timeline-title">${escapeHtml(p.tieuDe)}</div>
@@ -112,16 +137,16 @@
       .map((m) => {
         const badge =
           m.daysUntil === 0
-            ? "🔴 HÔM NAY CÓ PHIÊN"
+            ? "HÔM NAY CÓ PHIÊN"
             : m.daysUntil === 1
-              ? "🟠 NGÀY MAI HỌP PHIÊN"
+              ? "NGÀY MAI HỌP PHIÊN"
               : `Còn ${m.daysUntil} ngày (${m.solarLabel})`;
         return `
           <div class="lunar-card ${m.daysUntil <= 1 ? "today" : ""}">
-            <div style="font-size:11.5px;font-weight:800;color:#B91C1C;">${escapeHtml(badge)}</div>
-            <div style="font-weight:800;font-size:13.5px;color:#13294B;margin:3px 0;">${escapeHtml(m.name)}</div>
-            <div style="font-size:12px;color:#4B5563;">${escapeHtml(m.lunarLabel)} • ${escapeHtml(m.hours)}</div>
-            <div style="font-size:11.5px;color:#6B7280;margin-top:2px;">${escapeHtml(m.note)}</div>
+            <div class="lunar-badge">${escapeHtml(badge)}</div>
+            <div class="lunar-name">${escapeHtml(m.name)}</div>
+            <div class="lunar-meta">${escapeHtml(m.lunarLabel)} · ${escapeHtml(m.hours)}</div>
+            <div class="lunar-note">${escapeHtml(m.note)}</div>
           </div>
         `;
       })
@@ -139,13 +164,13 @@
     const teamPanel = document.getElementById("team-panel");
 
     if (mode === "poster") {
-      defaultView.classList.add("hidden");
-      posterView.classList.remove("hidden");
+      defaultView?.classList.add("hidden");
+      posterView?.classList.remove("hidden");
     } else if (mode === "flyer") {
-      defaultView.classList.add("hidden");
-      flyerView.classList.remove("hidden");
+      defaultView?.classList.add("hidden");
+      flyerView?.classList.remove("hidden");
     } else if (mode === "team") {
-      teamPanel.classList.remove("hidden");
+      teamPanel?.classList.remove("hidden");
       renderLunarMarkets();
     }
 
@@ -161,15 +186,22 @@
     // Apply global DA_TIM_THAY status if found
     if (stats.isFound) {
       document.getElementById("found-banner")?.classList.remove("hidden");
-      document.getElementById("hero-strip")?.classList.add("hidden");
       document.getElementById("flyer-found-override")?.classList.remove("hidden");
     }
+
+    // Update masthead day counter
+    const mastDay = document.getElementById("mast-day");
+    if (mastDay) mastDay.textContent = `NGÀY ${stats.daysLost}`;
 
     // Populate KPIs
     const kpiDays = document.getElementById("kpi-days");
     if (kpiDays) kpiDays.textContent = `Ngày ${stats.daysLost}`;
     const kpiPosters = document.getElementById("kpi-posters");
     if (kpiPosters) kpiPosters.textContent = stats.postersDisplay;
+    const kpiPostersLabel = document.getElementById("kpi-posters-label");
+    if (kpiPostersLabel) kpiPostersLabel.textContent = stats.postersLabel;
+    const kpiPostersSub = document.getElementById("kpi-posters-sub");
+    if (kpiPostersSub) kpiPostersSub.textContent = stats.postersSub;
     const kpiShops = document.getElementById("kpi-shops");
     if (kpiShops) kpiShops.textContent = stats.shopsDisplay;
     const kpiCamp = document.getElementById("kpi-campaigns");

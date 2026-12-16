@@ -3,6 +3,7 @@
 .env.*
 *secret*
 *token*
+!tokens.css
 *.key
 *.pem
 node_modules/

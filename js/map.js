@@ -11,15 +11,31 @@
   let activeFilter = "ALL";
   let pickCallback = null;
 
-  const CATEGORY_META = {
-    TAM_LAC: { label: "Tâm lạc", color: "#D93829", radius: 10 },
-    AP_PHICH: { label: "Áp phích", color: "#F06418", radius: 8 },
-    DIEM_BAN: { label: "Nơi bán / Thú y", color: "#7C3AED", radius: 8 },
-    THU_Y: { label: "Phòng khám Thú y", color: "#7C3AED", radius: 8 },
-    CHO_PHIEN: { label: "Chợ phiên Âm lịch", color: "#9333EA", radius: 8 },
-    TRUC_RA: { label: "Trục đã rà", color: "#2563EB", radius: 7 },
-    MANH_MOI: { label: "Manh mối xác minh", color: "#059669", radius: 8 },
-  };
+  function getTokenColor(varName, fallback) {
+    if (!global.getComputedStyle || !document.documentElement) return fallback;
+    const val = global.getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    return val || fallback;
+  }
+
+  function getCategoryMeta(group) {
+    const pinOrigin = getTokenColor("--color-pin-origin", "#D93829");
+    const pinPoster = getTokenColor("--color-pin-poster", "#F06418");
+    const pinShop = getTokenColor("--color-pin-shop", "#7C3AED");
+    const pinRoute = getTokenColor("--color-pin-route", "#2563EB");
+    const pinClue = getTokenColor("--color-pin-clue", "#059669");
+
+    const catalog = {
+      TAM_LAC: { label: "Tâm lạc", color: pinOrigin, modifier: "origin", radius: 10 },
+      AP_PHICH: { label: "Áp phích", color: pinPoster, modifier: "poster", radius: 8 },
+      DIEM_BAN: { label: "Nơi bán / Thú y", color: pinShop, modifier: "shop", radius: 8 },
+      THU_Y: { label: "Phòng khám Thú y", color: pinShop, modifier: "shop", radius: 8 },
+      CHO_PHIEN: { label: "Chợ phiên Âm lịch", color: pinShop, modifier: "shop", radius: 8 },
+      TRUC_RA: { label: "Trục đã rà", color: pinRoute, modifier: "route", radius: 7 },
+      MANH_MOI: { label: "Manh mối xác minh", color: pinClue, modifier: "clue", radius: 8 },
+    };
+
+    return catalog[group] || catalog.TRUC_RA;
+  }
 
   function escapeHtml(str) {
     return String(str || "")
@@ -27,6 +43,29 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function buildPopupHtml(pt, meta) {
+    const gmapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(pt.lat)},${encodeURIComponent(pt.lng)}`;
+    const qtyHtml =
+      pt.nhom === "AP_PHICH" && pt.soLuong > 1
+        ? `<div class="map-popup-meta"><strong>Số lượng:</strong> ${pt.soLuong} tờ</div>`
+        : "";
+    const noteHtml = pt.ghiChu
+      ? `<div class="map-popup-note">${escapeHtml(pt.ghiChu)}</div>`
+      : "";
+
+    return `
+      <div class="map-popup">
+        <div class="map-popup-tag map-popup-tag--${escapeHtml(meta.modifier)}">${escapeHtml(meta.label)}</div>
+        <div class="map-popup-title">${escapeHtml(pt.tieuDe)}</div>
+        <div class="map-popup-meta">${escapeHtml(pt.diaChi)}</div>
+        <div class="map-popup-meta">${escapeHtml(pt.thoiGian)} · <strong>${escapeHtml(pt.trangThai)}</strong></div>
+        ${qtyHtml}
+        ${noteHtml}
+        <a class="map-popup-link" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Mở Google Maps</a>
+      </div>
+    `;
   }
 
   function matchesFilter(point, filter) {
@@ -42,7 +81,10 @@
   }
 
   function init(containerId, centerLat, centerLng) {
+    const container = document.getElementById(containerId);
     const L = global.L;
+    if (!container || !L) return null;
+
     map = L.map(containerId, { zoomControl: true }).setView([centerLat, centerLng], 13);
 
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -50,19 +92,22 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map);
 
+    const posterRingColor = getTokenColor("--color-pin-poster", "#F06418");
+    const routeRingColor = getTokenColor("--color-pin-route", "#2563EB");
+
     // Search priority radius circles (1.5km & 3km)
     L.circle([centerLat, centerLng], {
       radius: 1500,
-      color: "#F06418",
+      color: posterRingColor,
       weight: 2,
       dashArray: "6 6",
-      fillColor: "#F06418",
+      fillColor: posterRingColor,
       fillOpacity: 0.06,
     }).addTo(map);
 
     L.circle([centerLat, centerLng], {
       radius: 3000,
-      color: "#2563EB",
+      color: routeRingColor,
       weight: 1.5,
       dashArray: "4 8",
       fillOpacity: 0,
@@ -94,50 +139,35 @@
     coverageLayer.clearLayers();
 
     const L = global.L;
+    const strokeColor = getTokenColor("--color-surface", "#FFFFFF");
+    const coverageColor = getTokenColor("--color-pin-clue", "#059669");
+
     allPoints.forEach((pt) => {
       if (!pt.hasCoords) return;
 
-      // Always draw 150m poster coverage circles in coverageLayer for AP_PHICH
+      // Always draw 150m poster coverage circles in coverageLayer for AP_PHICH & TAM_LAC
       if (pt.nhom === "AP_PHICH" || pt.nhom === "TAM_LAC") {
         L.circle([pt.lat, pt.lng], {
           radius: 150,
-          color: "#16A34A",
+          color: coverageColor,
           weight: 1.5,
-          fillColor: "#22C55E",
-          fillOpacity: 0.22,
+          fillColor: coverageColor,
+          fillOpacity: 0.2,
         }).addTo(coverageLayer);
       }
 
       if (!matchesFilter(pt, activeFilter)) return;
 
-      const meta = CATEGORY_META[pt.nhom] || CATEGORY_META.TRUC_RA;
+      const meta = getCategoryMeta(pt.nhom);
       const marker = L.circleMarker([pt.lat, pt.lng], {
         radius: meta.radius,
-        color: "#FFFFFF",
+        color: strokeColor,
         weight: 2,
         fillColor: meta.color,
         fillOpacity: 0.95,
       });
 
-      const gmapsUrl = `https://www.google.com/maps?q=${pt.lat},${pt.lng}`;
-      const qtyHtml =
-        pt.nhom === "AP_PHICH" && pt.soLuong > 1
-          ? `<div><strong>Số lượng:</strong> ${pt.soLuong} tờ</div>`
-          : "";
-
-      const html = `
-        <div style="min-width:210px;font-family:sans-serif;line-height:1.45;">
-          <div style="font-size:11px;font-weight:800;color:${meta.color};text-transform:uppercase;">${escapeHtml(meta.label)}</div>
-          <div style="font-weight:800;font-size:14px;color:#13294B;margin:2px 0 4px;">${escapeHtml(pt.tieuDe)}</div>
-          <div style="font-size:12px;color:#4B5563;">📍 ${escapeHtml(pt.diaChi)}</div>
-          <div style="font-size:12px;color:#4B5563;">🕒 ${escapeHtml(pt.thoiGian)} • <strong>${escapeHtml(pt.trangThai)}</strong></div>
-          ${qtyHtml}
-          <div style="font-size:12px;color:#374151;margin-top:4px;">${escapeHtml(pt.ghiChu)}</div>
-          <a class="popup-btn" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Mở Google Maps →</a>
-        </div>
-      `;
-
-      marker.bindPopup(html);
+      marker.bindPopup(buildPopupHtml(pt, meta));
       marker.addTo(markersLayer);
     });
   }
@@ -153,10 +183,16 @@
 
   function enableCoordinatePick(cb) {
     pickCallback = cb;
+    if (map) {
+      map.getContainer().classList.add("is-picking");
+    }
   }
 
   function disableCoordinatePick() {
     pickCallback = null;
+    if (map) {
+      map.getContainer().classList.remove("is-picking");
+    }
   }
 
   function setPickedCoord(lat, lng) {
