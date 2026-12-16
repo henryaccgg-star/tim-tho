@@ -128,28 +128,56 @@
 
   const MARKET_SCHEDULES = [
     {
+      id: "cho-buoi",
+      pointId: "P15",
       name: "Chợ Bưởi (Hoàng Hoa Thám)",
       lunarDays: [4, 9, 14, 19, 24, 29],
       hours: "06:30 – 12:00",
       note: "Đầu Hoàng Quốc Việt – Hoàng Hoa Thám",
+      area: "Cầu Giấy – Ba Đình",
+      meetingTip: "Để ý các sạp bán chó cảnh dọc đầu Hoàng Quốc Việt & cổng Chợ Bưởi.",
+      lat: 21.048188,
+      lng: 105.806608,
+      mapsUrl: "https://www.google.com/maps?q=21.048188,105.806608",
     },
     {
+      id: "cho-ha-dong",
+      pointId: "P16",
       name: "Chợ chó mèo 365 Hà Đông",
       lunarDays: [5, 10, 15, 20, 25, 30],
       hours: "07:00 – 11:30",
       note: "Sau chợ Hà Đông cũ, mặt phố Bà Triệu",
+      area: "Hà Đông",
+      meetingTip: "Đi quanh dãy lồng thú cưng mặt phố Bà Triệu, ưu tiên chụp ảnh kín đáo nếu nghi ngờ.",
+      lat: 20.9702,
+      lng: 105.7778,
+      mapsUrl: "https://www.google.com/maps?q=20.9702,105.7778",
     },
     {
+      id: "cho-den-lu",
+      pointId: "P13",
       name: "Phiên chợ Đền Lừ",
       lunarDays: [2, 7, 12, 17, 22, 27],
       hours: "06:00 – 12:00",
       note: "Hồ Đền Lừ, Hoàng Mai",
+      area: "Hoàng Mai (gần tâm lạc)",
+      meetingTip: "Đi sớm khung 06:30–09:00 ven đường công viên Hồ Đền Lừ và đầu Tam Trinh.",
+      lat: 20.984988,
+      lng: 105.855031,
+      mapsUrl: "https://www.google.com/maps?q=20.984988,105.855031",
     },
     {
+      id: "cho-mo",
+      pointId: "P14",
       name: "Chợ Mơ mới (Kim Ngưu)",
       lunarDays: [2, 7, 12, 17, 22, 27],
       hours: "06:00 – 12:00",
       note: "Bờ sông Kim Ngưu / Minh Khai",
+      area: "Hai Bà Trưng (sát Thanh Nhàn)",
+      meetingTip: "Rà khu vực bờ sông Kim Ngưu – cầu Mai Động và dãy hàng trước cổng Chợ Mơ.",
+      lat: 20.996903,
+      lng: 105.850586,
+      mapsUrl: "https://www.google.com/maps?q=20.996903,105.850586",
     },
   ];
 
@@ -176,12 +204,22 @@
         const sy = d.getUTCFullYear();
         const lunar = convertSolar2Lunar(sd, sm, sy, 7);
         if (m.lunarDays.includes(lunar.day)) {
+          const dd = String(sd).padStart(2, "0");
+          const mm = String(sm).padStart(2, "0");
           return {
+            id: m.id,
+            pointId: m.pointId,
             name: m.name,
             hours: m.hours,
             note: m.note,
+            area: m.area,
+            meetingTip: m.meetingTip,
+            lat: m.lat,
+            lng: m.lng,
+            mapsUrl: m.mapsUrl,
             daysUntil: offset,
-            solarLabel: `${String(sd).padStart(2, "0")}/${String(sm).padStart(2, "0")}`,
+            solarLabel: `${dd}/${mm}`,
+            fullSolarLabel: `${dd}/${mm}/${sy}`,
             lunarLabel: `${String(lunar.day).padStart(2, "0")}/${String(lunar.month).padStart(2, "0")} ÂL`,
           };
         }
@@ -192,8 +230,57 @@
     return { todayLunar, markets };
   }
 
+  function buildSingleMarketZaloInvite(market, siteBaseUrl, contact) {
+    if (!market) return "";
+    const ownerPhone = (contact && contact.phoneDisplay) || "0348 260 064";
+    const ownerZalo = (contact && contact.zaloUrl) || "https://zalo.me/0348260064";
+    const cleanBase = String(siteBaseUrl || "").split("?")[0].split("#")[0];
+    const joinLink = `${cleanBase}?join=${encodeURIComponent(market.id)}#cung-tim-tho`;
+    const whenBadge =
+      market.daysUntil === 0
+        ? "HÔM NAY"
+        : market.daysUntil === 1
+          ? "NGÀY MAI"
+          : `Trong ${market.daysUntil} ngày tới`;
+
+    return [
+      `🐾 [CÙNG RÀ TÌM BÉ CORGI THỎ] — ${market.name}`,
+      `⏰ Thời gian (${whenBadge}): ${market.fullSolarLabel} (${market.lunarLabel}) · ${market.hours}`,
+      `📍 Địa điểm: ${market.note} (${market.area})`,
+      `🗺️ Mở Google Maps đi thẳng: ${market.mapsUrl}`,
+      `🔎 Ghi chú nhận dạng: Corgi cái 7–8 tuổi, vàng trắng (không đen lưng), sọc trắng giữa trán, đuôi cụt (lúc lạc đeo đai ngực đỏ & rọ mõm hồng nhạt). Thấy bé xin KHÔNG CHẠY ĐUỔI — chụp ảnh & báo ngay!`,
+      `🌐 Xem bản đồ & bấm tham gia: ${joinLink}`,
+      `📞 Gọi / Zalo Hiếu: ${ownerPhone} (${ownerZalo})`,
+    ].join("\n");
+  }
+
+  function buildAllMarketsZaloInvite(markets, siteBaseUrl, contact) {
+    const ownerPhone = (contact && contact.phoneDisplay) || "0348 260 064";
+    const ownerZalo = (contact && contact.zaloUrl) || "https://zalo.me/0348260064";
+    const cleanBase = String(siteBaseUrl || "").split("?")[0].split("#")[0];
+    const lines = [
+      "🐾 [KÊU GỌI CÙNG ĐÓN CHỢ PHIÊN TÌM BÉ CORGI THỎ – HÀ NỘI]",
+      "Nhờ anh chị/bạn bè tiện đường hoặc ở gần các điểm dưới đây ghé để ý giúp gia đình (xin KHÔNG chạy đuổi, chụp ảnh giữ tầm mắt và báo ngay Hiếu):",
+      "",
+    ];
+
+    (markets || []).forEach((m, idx) => {
+      const tag = m.daysUntil === 0 ? "HÔM NAY" : m.daysUntil === 1 ? "NGÀY MAI" : m.fullSolarLabel;
+      lines.push(`${idx + 1}. ${m.name} — ${tag} (${m.lunarLabel}) · ${m.hours}`);
+      lines.push(`   📍 ${m.note} | Maps: ${m.mapsUrl}`);
+    });
+
+    lines.push("");
+    lines.push(`🌐 Bản đồ & các điểm áp phích: ${cleanBase}#cung-tim-tho`);
+    lines.push(`📞 Gọi / Zalo Hiếu 24/24: ${ownerPhone} (${ownerZalo})`);
+    return lines.join("\n");
+  }
+
   global.ThoLunar = {
+    MARKET_SCHEDULES,
     convertSolar2Lunar,
     getUpcomingMarkets,
+    buildSingleMarketZaloInvite,
+    buildAllMarketsZaloInvite,
   };
 })(window);

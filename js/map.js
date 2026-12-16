@@ -9,6 +9,7 @@
   let markersLayer = null;
   let coverageLayer = null;
   let pickerMarker = null;
+  let renderedMarkers = [];
   let allPoints = [];
   let activeFilter = "ALL";
   let pickCallback = null;
@@ -180,6 +181,7 @@
 
     markersLayer.clearLayers();
     coverageLayer.clearLayers();
+    renderedMarkers = [];
 
     const L = global.L;
     const strokeColor = getTokenColor("--color-surface", "#FFFFFF");
@@ -223,7 +225,28 @@
 
       marker.bindPopup(buildPopupHtml(pt, meta));
       marker.addTo(markersLayer);
+      renderedMarkers.push({ pt, marker });
     });
+  }
+
+  function focusPointByCoords(lat, lng, zoomLevel = 15) {
+    if (!map || !Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    if (activeFilter !== "ALL") {
+      applyFilter("ALL");
+      document.querySelectorAll(".pill[data-filter]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "ALL");
+      });
+    }
+    const mapEl = document.getElementById("map");
+    mapEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+    map.setView([lat, lng], zoomLevel, { animate: true });
+    const target = renderedMarkers.find(
+      (entry) =>
+        Math.abs(entry.pt.lat - lat) < 0.0012 && Math.abs(entry.pt.lng - lng) < 0.0012
+    );
+    if (target?.marker) {
+      target.marker.openPopup();
+    }
   }
 
   function setPosterCoverageVisible(show) {
@@ -273,6 +296,7 @@
     enableCoordinatePick,
     disableCoordinatePick,
     setPickedCoord,
+    focusPointByCoords,
     invalidateSize,
   };
 })(window);

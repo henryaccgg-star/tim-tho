@@ -121,6 +121,17 @@
           </label>
         </div>
 
+        <div class="lunar-team-cta">
+          <button id="btn-team-share-all-zalo" class="btn btn-zalo-outline" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+            </svg>
+            <span>Gửi tổng hợp cả 4 lịch chợ &amp; vị trí vào nhóm Zalo</span>
+          </button>
+          <span class="lunar-cta-hint">Mỗi thẻ dưới đây có nút gửi riêng tọa độ Google Maps + khung giờ trực tiếp qua Zalo</span>
+        </div>
+        <div id="team-zalo-share-status" class="status-banner status-ok hidden" aria-live="polite"></div>
+
         <div id="lunar-markets-grid" class="lunar-grid"></div>
 
         <form id="form-team-point" class="team-form" novalidate>
@@ -456,6 +467,45 @@
           </p>
         </div>
 
+        <section id="cung-tim-tho" class="volunteer-sheet" aria-label="Kêu gọi cùng tham gia tìm bé Thỏ và gửi vị trí qua Zalo">
+          <div class="volunteer-head">
+            <div class="volunteer-copy">
+              <div class="volunteer-title-row">
+                <span class="volunteer-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </span>
+                <h3>Cùng gia đình đón các điểm rà &amp; Chợ phiên — Gửi lịch + vị trí vào Zalo</h3>
+              </div>
+              <p class="volunteer-lede">
+                Nếu bạn tiện đường qua các chợ phiên thú cưng hoặc muốn rủ người thân cùng để ý giúp bé Thỏ, hãy bấm nút để gửi sẵn <strong>khung giờ + link vị trí Google Maps</strong> vào Zalo nhóm hoặc Zalo bạn bè.
+              </p>
+            </div>
+            <div class="volunteer-actions">
+              <button id="btn-public-share-all-zalo" class="btn btn-primary" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                  <polyline points="16 6 12 2 8 6" />
+                  <line x1="12" y1="2" x2="12" y2="15" />
+                </svg>
+                <span>Gửi cả 4 vị trí &amp; khung giờ vào Zalo mọi người</span>
+              </button>
+              <a class="btn btn-zalo-outline" href="https://zalo.me/0348260064" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                </svg>
+                <span>Đăng ký đi cùng qua Zalo Hiếu</span>
+              </a>
+            </div>
+          </div>
+          <div id="public-zalo-share-status" class="status-banner status-ok hidden" aria-live="polite"></div>
+          <div id="public-markets-grid" class="lunar-grid"></div>
+        </section>
+
         <section class="fanpage-sheet" aria-label="Các bài đăng trên Fanpage Tìm chó Corgi Thỏ">
           <div class="sheet-head">
             <div class="fanpage-head-title">
@@ -472,6 +522,7 @@
 
           <div id="fb-embed-wrap" class="fb-embed-box hidden"></div>
           <div id="fanpage-posts-list" class="fanpage-posts-grid"></div>
+          <div id="fanpage-pagination" class="fp-pagination no-print" aria-label="Phân trang bài viết Fanpage"></div>
         </section>
 
         <div class="coord-grid">

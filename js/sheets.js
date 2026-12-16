@@ -116,33 +116,93 @@
   const DEFAULT_FANPAGE_POSTS = [
     {
       id: "FP01",
+      ngayDang: "16/12/2026 · Tập 1",
+      loaiBai: "Series Video Reels",
+      tieuDe: "Ký ức ở nhà — Tập 1: Thỏ ơi, mở mắt chào mọi người nào",
+      tomTat: "Mỗi ngày một mẩu chuyện nhỏ về cô bé Corgi sắp tròn 8 tuổi (sinh nhật 24/12) để bà con quanh Hà Nội nhớ mặt bé kỹ hơn.",
+      anhMinhHoa: "./assets/images/slides/slide-03-can-mat.jpg",
+      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      trangThai: "Mới đăng hôm nay",
+    },
+    {
+      id: "FP02",
+      ngayDang: "16/12/2026 · Cập nhật bản đồ",
+      loaiBai: "Áp phích thực địa",
+      tieuDe: "Cập nhật 7 điểm vừa dán áp phích dọc Tam Trinh – Lĩnh Nam – Vĩnh Hưng – KĐT Vĩnh Hoàng",
+      tomTat: "Đã ghim đủ 7 tọa độ thực tế lên bản đồ tìm kiếm để mọi người theo dõi vùng đã dán áp phích và tiếp tục phủ thêm vùng trắng.",
+      anhMinhHoa: "./assets/images/slides/slide-01-luc-lac.jpg",
+      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      trangThai: "Đã đăng",
+    },
+    {
+      id: "FP03",
       ngayDang: "15/12/2026 · 19:30",
       loaiBai: "Bài ghim khẩn",
       tieuDe: "Bạn ở quanh Thanh Nhàn – Bạch Mai – Minh Khai – Tam Trinh – Lĩnh Nam? Nhờ bạn để ý giúp bé Thỏ!",
       tomTat: "Tổng hợp đặc điểm nhận dạng đai ngực đỏ + rọ mõm nhựa hồng nhạt cùng bản đồ vùng tìm kiếm và hotline trực 24/24 Hiếu 0348 260 064.",
       anhMinhHoa: "./assets/images/poster-quang-cao.jpg",
       lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Đã đăng",
+      trangThai: "Đang ghim đầu Page",
     },
     {
-      id: "FP02",
-      ngayDang: "16/12/2026 · Tập 1",
-      loaiBai: "Series Video Reels",
-      tieuDe: "Ký ức ở nhà — Tập 1: Thỏ ơi mở mắt chào mọi người nào",
-      tomTat: "Mỗi ngày một mẩu chuyện nhỏ về cô bé Corgi sắp tròn 8 tuổi (sinh nhật 24/12) để bà con quanh Hà Nội nhớ mặt bé kỹ hơn.",
-      anhMinhHoa: "./assets/images/slides/slide-03-can-mat.jpg",
-      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Chuỗi bài hàng ngày",
-    },
-    {
-      id: "FP03",
-      ngayDang: "20:00 mỗi tối",
+      id: "FP04",
+      ngayDang: "16/12/2026 · 20:00",
       loaiBai: "Poster tổng kết",
-      tieuDe: "Báo cáo hành trình rà tìm từ 5h sáng & cập nhật điểm dán tờ rơi",
+      tieuDe: "Báo cáo tổng kết Ngày 4 & Lịch đón Phiên chợ Bưởi sáng 17/12 (09/11 ÂL)",
       tomTat: "Tổng kết các tuyến phố gia đình vừa rà và lịch đón chợ phiên Âm lịch kèm mã QR bản đồ để cư dân chia sẻ vào nhóm Zalo tổ dân phố.",
       anhMinhHoa: "./assets/images/slides/slide-02-dai-do.jpg",
       lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Cập nhật 20:00",
+      trangThai: "Khung 20:00 tối",
+    },
+    {
+      id: "FP05",
+      ngayDang: "17/12/2026 · Tập 2",
+      loaiBai: "Series Video Reels",
+      tieuDe: "Ký ức ở nhà — Tập 2: Vì sao nuôi Corgi mà gia đình lại đặt tên con là Thỏ?",
+      tomTat: "Vì Thỏ mê bãi cỏ vô cùng — hễ ra bãi cỏ công viên là chạy nhảy cười tít mắt. Nếu gặp bé quanh vườn hoa hay bãi cỏ, xin đừng đuổi mà báo Hiếu.",
+      anhMinhHoa: "./assets/images/slides/slide-06-ngoai-troi.jpg",
+      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      trangThai: "Lịch 11:45 hàng ngày",
+    },
+    {
+      id: "FP06",
+      ngayDang: "18/12/2026 · Tập 3",
+      loaiBai: "Series Video Reels",
+      tieuDe: "Ký ức ở nhà — Tập 3: Cô nàng mê bánh thưởng… và cực kỳ hợp tác khi đánh răng",
+      tomTat: "Thói quen đáng yêu ở nhà của bé Thỏ để cô chú nhớ rõ khuôn mặt sọc trắng mảnh, chấm tim trên mũi và gọi ngay Hiếu 0348 260 064 nếu đang giữ hộ bé.",
+      anhMinhHoa: "./assets/images/slides/slide-08-nu-cuoi.jpg",
+      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      trangThai: "Chuỗi bài nhận dạng",
+    },
+    {
+      id: "FP07",
+      ngayDang: "19/12/2026 · Tập 4",
+      loaiBai: "Series Video Reels",
+      tieuDe: "Ký ức ở nhà — Tập 4: Một chiếc sofa, trăm dáng ngủ — nhận diện lưng vàng kem & đuôi cụt",
+      tomTat: "Nhấn mạnh dáng nằm thân hình lưng vàng kem đều không mảng đen, bờm trắng quanh cổ và phần đuôi cụt tròn sát dễ nhận diện chỉ trong 3 giây.",
+      anhMinhHoa: "./assets/images/slides/slide-07-dang-nam.jpg",
+      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      trangThai: "Chuỗi bài nhận dạng",
+    },
+    {
+      id: "FP08",
+      ngayDang: "20/12/2026 · Tập 5",
+      loaiBai: "Cẩm nang 3 giây",
+      tieuDe: "3 dấu hiệu cố định trên người Thỏ để nhận ra ngay cả khi đai ngực đỏ đã bị tháo",
+      tomTat: "Hướng dẫn đối chiếu nhanh trong 3 giây: sọc trán mảnh + mũi chấm tim, lưng vàng kem đều không mảng đen, và đuôi cụt tròn sát.",
+      anhMinhHoa: "./assets/images/slides/slide-04-toan-than.jpg",
+      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      trangThai: "Ghim đối chiếu nhanh",
+    },
+    {
+      id: "FP09",
+      ngayDang: "22/12/2026 · Tập 7",
+      loaiBai: "Nhật ký 5h sáng",
+      tieuDe: "Những cung đường rà tìm 5h sáng Trường Chinh – Tam Trinh – Lĩnh Nam & lời cảm ơn cộng đồng",
+      tomTat: "Ghi lại hành trình rà xe máy sáng sớm từ 5h của gia đình và lời cảm ơn bà con, nhóm cứu hộ đã luôn kiên nhẫn chia sẻ tin tìm Thỏ.",
+      anhMinhHoa: "./assets/images/slides/slide-05-goc-nghieng.jpg",
+      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      trangThai: "Hành trình tìm bé",
     },
   ];
 
@@ -181,7 +241,26 @@
       loadFanpagePosts(cfg),
     ]);
 
-    const points = ptsRes.rows.map(normalizePoint).filter((p) => p.congKhai);
+    let rawPointRows = ptsRes.rows;
+    if (ptsRes.source === "live" && cfg.FALLBACK_CSV?.POINTS) {
+      try {
+        const localRows = await parseCsvUrl(cfg.FALLBACK_CSV.POINTS);
+        const liveIds = new Set(
+          ptsRes.rows.map((r) => String(r.id || "").trim()).filter(Boolean)
+        );
+        const extraRows = localRows.filter((r) => {
+          const rid = String(r.id || "").trim();
+          return rid && !liveIds.has(rid);
+        });
+        if (extraRows.length > 0) {
+          rawPointRows = [...ptsRes.rows, ...extraRows];
+        }
+      } catch (_err) {
+        // Ignore fallback merge errors if live CSV succeeded
+      }
+    }
+
+    const points = rawPointRows.map(normalizePoint).filter((p) => p.congKhai);
     const campaigns = campRes.rows.map((c) => ({
       id: String(c.id || "").trim(),
       ten: String(c.ten_chien_dich || "").trim(),

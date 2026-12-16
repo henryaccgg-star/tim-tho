@@ -17,3 +17,10 @@ P15,CHO_PHIEN,Phiên chợ Bưởi (4–9–14–19–24–29 ÂL),Đầu Hoàng
 P16,CHO_PHIEN,Chợ chó mèo 365 Hà Đông (5–10–15... ÂL),"Mặt phố Bà Triệu, sau chợ Hà Đông cũ",20.9702,105.7778,Lịch Âm 07:00–11:30,Đón phiên 18/12 (10/11 ÂL),1,Điểm tập trung mua chuộc lớn khu Hà Đông,TRUE
 P17,DIEM_BAN,"Điểm thú cưng đầu tuyến – 142 Ngô Quyền, Hà Đông","Ngô Quyền, Hà Đông",20.9754,105.7685,2026-12-16,Cần rà,1,Đầu tuyến cần rà khu vực Hà Đông,TRUE
 P18,DIEM_BAN,Điểm thú cưng đầu tuyến – Khu Hữu Hưng,"Hữu Hưng, Nam Từ Liêm / Hà Đông",20.9885,105.7538,2026-12-16,Cần rà,1,Điểm thu mua chó mèo cảnh cần kiểm tra định kỳ,TRUE
+P19,AP_PHICH,Điểm dán áp phích – Trục Tam Trinh (gần cầu Mai Động),"Đường Tam Trinh, Hoàng Mai",20.9910684,105.8630907,2026-12-14 14:09,Đã dán áp phích,2,Đã dán áp phích & lưu vị trí thực tế trên Zalo,TRUE
+P20,AP_PHICH,Điểm dán áp phích – Đầu đường Lĩnh Nam (khu Mơ Táo),"Đường Lĩnh Nam, Vĩnh Tuy / Hoàng Mai",20.9908991,105.8640723,2026-12-14 14:20,Đã dán áp phích,1,Đã dán áp phích dọc đầu trục Lĩnh Nam,TRUE
+P21,AP_PHICH,Điểm dán áp phích – Đầu Ngõ 68 Lĩnh Nam,"Ngõ 68 Lĩnh Nam, Hoàng Mai",20.9889102,105.8658909,2026-12-14 14:35,Đã dán áp phích,2,Cụm áp phích đầu ngõ đông dân cư trục Lĩnh Nam,TRUE
+P22,AP_PHICH,Điểm dán áp phích – Phố Vĩnh Hưng (Đông Thiên),"Phố Vĩnh Hưng, Hoàng Mai",20.9966202,105.8799168,2026-12-14 14:53,Đã dán áp phích,1,Đã dán áp phích trục phố Vĩnh Hưng – Đông Thiên,TRUE
+P23,AP_PHICH,Điểm dán áp phích – Đường Lĩnh Nam (khu Tân Khai),"Tân Khai – Lĩnh Nam, Hoàng Mai",20.9851275,105.871565,2026-12-14 15:28,Đã dán áp phích,1,Đã dán áp phích mặt đường Lĩnh Nam đoạn Tân Khai,TRUE
+P24,AP_PHICH,Điểm dán áp phích – Lối vào Đông KĐT Vĩnh Hoàng,"Khu đô thị Vĩnh Hoàng, Hoàng Mai",20.9846915,105.87008,2026-12-14 15:33,Đã dán áp phích,1,Đã dán áp phích lối đi bộ khu đô thị Vĩnh Hoàng,TRUE
+P25,AP_PHICH,Điểm dán áp phích – Trục ven hồ KĐT Vĩnh Hoàng,"Khu đô thị Vĩnh Hoàng, Hoàng Mai",20.9860264,105.8661805,2026-12-14 15:38,Đã dán áp phích,1,Đã dán áp phích công viên ven hồ Vĩnh Hoàng,TRUE
