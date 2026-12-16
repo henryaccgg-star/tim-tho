@@ -531,19 +531,17 @@
     const botUrl = String(cfg.CONTACT.zaloCommunityBotUrl || "").trim();
     const useBot = Boolean(botUrl && cfg.CONTACT.preferBotForPublicZalo !== false);
     const targetHref = useBot ? botUrl : cfg.CONTACT.zaloUrl;
-    const botLabel = cfg.CONTACT.zaloCommunityBotLabel || "Zalo Bot AI 24/7";
+    const botLabel = cfg.CONTACT.zaloCommunityBotName || cfg.CONTACT.zaloCommunityBotLabel || "Bot Tìm bé Thỏ";
 
     document.querySelectorAll(".js-primary-zalo-link").forEach((el) => {
       el.setAttribute("href", targetHref);
     });
-    if (useBot) {
-      document.querySelectorAll(".js-primary-zalo-label").forEach((el) => {
-        el.textContent = botLabel;
-      });
-      document.querySelectorAll(".js-sticky-zalo-label").forEach((el) => {
-        el.textContent = "Zalo Bot";
-      });
-    }
+    document.querySelectorAll(".js-primary-zalo-label").forEach((el) => {
+      el.textContent = `Chat ${botLabel}`;
+    });
+    document.querySelectorAll(".js-sticky-zalo-label").forEach((el) => {
+      el.textContent = "Chat Bot";
+    });
   }
 
   function renderMarketsIntoGrid(gridEl, statusBoxId, markets, highlightId) {

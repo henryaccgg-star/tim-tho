@@ -2628,6 +2628,21 @@ textarea.form-control {
   color: var(--color-accent-ink);
 }
 
+.poster-bot-name {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-accent-ink);
+}
+
+.poster-hotline-sub {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-accent-ink);
+}
+
 .poster-hotline {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
