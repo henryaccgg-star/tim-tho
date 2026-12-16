@@ -1,0 +1,67 @@
+{
+  "checkedAt": "2026-12-16T07:40:01.310Z",
+  "fanpageId": "61597375510923",
+  "verifiedCount": 2,
+  "verifiedIds": [
+    "FP01",
+    "FP03"
+  ],
+  "posts": [
+    {
+      "id": "FP01",
+      "title": "Ký ức ở nhà — Tập 1: Thỏ ơi, mở mắt chào mọi người nào",
+      "url": "https://www.facebook.com/reel/1095027893597160/",
+      "live": true,
+      "reason": "verified_public_post"
+    },
+    {
+      "id": "FP03",
+      "title": "Bạn ở quanh Thanh Nhàn – Bạch Mai – Minh Khai – Tam Trinh – Lĩnh Nam? Nhờ bạn để ý giúp bé Thỏ!",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid033oxKAVFabiVoMZ72a6u5mNfTjKWGuTuJAGXxFUAm3cupAeijfXWgsyfkGJZo9ABAl&id=61597375510923",
+      "live": true,
+      "reason": "verified_public_post"
+    },
+    {
+      "id": "FP04",
+      "title": "Báo cáo tổng kết Ngày 4 & Lịch đón Phiên chợ Bưởi sáng 17/12 (09/11 ÂL)",
+      "url": "",
+      "live": false,
+      "reason": "scheduled_in_future"
+    },
+    {
+      "id": "FP05",
+      "title": "Ký ức ở nhà — Tập 2: Vì sao nuôi Corgi mà gia đình lại đặt tên con là Thỏ?",
+      "url": "",
+      "live": false,
+      "reason": "scheduled_in_future"
+    },
+    {
+      "id": "FP06",
+      "title": "Ký ức ở nhà — Tập 3: Cô nàng mê bánh thưởng… và cực kỳ hợp tác khi đánh răng",
+      "url": "",
+      "live": false,
+      "reason": "scheduled_in_future"
+    },
+    {
+      "id": "FP07",
+      "title": "Ký ức ở nhà — Tập 4: Một chiếc sofa, trăm dáng ngủ — nhận diện lưng vàng kem & đuôi cụt",
+      "url": "",
+      "live": false,
+      "reason": "scheduled_in_future"
+    },
+    {
+      "id": "FP08",
+      "title": "3 dấu hiệu cố định trên người Thỏ để nhận ra ngay cả khi đai ngực đỏ đã bị tháo",
+      "url": "",
+      "live": false,
+      "reason": "scheduled_in_future"
+    },
+    {
+      "id": "FP09",
+      "title": "Những cung đường rà tìm 5h sáng Trường Chinh – Tam Trinh – Lĩnh Nam & lời cảm ơn cộng đồng",
+      "url": "",
+      "live": false,
+      "reason": "scheduled_in_future"
+    }
+  ]
+}

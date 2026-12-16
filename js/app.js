@@ -3,54 +3,38 @@
  * computes KPI counters, handles global DA_TIM_THAY status, and initializes Leaflet/UI.
  */
 (function (global) {
-  let flipTimer = null;
+  let elapsedTimer = null;
 
   function pad2(n) {
     return String(Math.max(0, Math.floor(n))).padStart(2, "0");
   }
 
-  function setFlipDigit(id, nextStr) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (el.textContent !== nextStr) {
-      el.textContent = nextStr;
-      const card = el.closest(".flip-card");
-      if (card) {
-        card.classList.remove("is-flipping");
-        void card.offsetWidth;
-        card.classList.add("is-flipping");
-      }
-    }
-  }
-
-  function updateFlipClock(lostTimeMs) {
+  function updateElapsedHeader(lostTimeMs) {
     const diffMs = Math.max(0, Date.now() - lostTimeMs);
-    const totalSecs = Math.floor(diffMs / 1000);
-    const days = Math.floor(totalSecs / 86400);
-    const hours = Math.floor((totalSecs % 86400) / 3600);
-    const mins = Math.floor((totalSecs % 3600) / 60);
-    const secs = totalSecs % 60;
+    const totalMins = Math.floor(diffMs / 60000);
+    const days = Math.floor(totalMins / 1440);
+    const hours = Math.floor((totalMins % 1440) / 60);
+    const mins = totalMins % 60;
 
-    setFlipDigit("flip-days", pad2(days));
-    setFlipDigit("flip-hours", pad2(hours));
-    setFlipDigit("flip-mins", pad2(mins));
-    setFlipDigit("flip-secs", pad2(secs));
-
+    const elapsedEl = document.getElementById("mast-elapsed");
+    if (elapsedEl) {
+      elapsedEl.textContent = `${days} NGÀY ${pad2(hours)} GIỜ ${pad2(mins)} PHÚT`;
+    }
     const mastDay = document.getElementById("mast-day");
     if (mastDay) {
       mastDay.textContent = `NGÀY ${days + 1}`;
     }
   }
 
-  function startFlipClock(lostDateIso) {
-    if (flipTimer) {
-      clearInterval(flipTimer);
-      flipTimer = null;
+  function startElapsedClock(lostDateIso) {
+    if (elapsedTimer) {
+      clearInterval(elapsedTimer);
+      elapsedTimer = null;
     }
     const lostTimeMs = new Date(lostDateIso).getTime();
     if (!Number.isFinite(lostTimeMs)) return;
-    updateFlipClock(lostTimeMs);
-    flipTimer = setInterval(() => updateFlipClock(lostTimeMs), 1000);
+    updateElapsedHeader(lostTimeMs);
+    elapsedTimer = setInterval(() => updateElapsedHeader(lostTimeMs), 30000);
   }
 
   const FANPAGE_PAGE_SIZE = 3;
@@ -284,12 +268,33 @@
     }, 1000);
   }
 
-  function renderFanpagePosts(posts) {
+  function renderFanpagePosts(fanpagePayload) {
+    const section = document.getElementById("fanpage-section") || document.querySelector(".fanpage-sheet");
     const container = document.getElementById("fanpage-posts-list");
+    const noteEl = document.getElementById("fanpage-sync-note");
     if (!container) return;
-    const items = Array.isArray(posts) && posts.length > 0
-      ? posts
-      : global.ThoSheets?.DEFAULT_FANPAGE_POSTS || [];
+
+    const normalized = Array.isArray(fanpagePayload)
+      ? { posts: fanpagePayload, hiddenCount: 0, checkedAt: "" }
+      : fanpagePayload || { posts: [], hiddenCount: 0, checkedAt: "" };
+
+    const items = Array.isArray(normalized.posts) ? normalized.posts : [];
+
+    if (items.length === 0) {
+      section?.classList.add("hidden");
+      return;
+    }
+    section?.classList.remove("hidden");
+
+    container.classList.toggle("is-two-up", items.length === 2);
+    container.classList.toggle("is-single", items.length === 1);
+
+    if (noteEl) {
+      noteEl.textContent =
+        normalized.hiddenCount > 0
+          ? `Đang hiển thị ${items.length} bài đã đăng trên Fanpage · Đã tự động ẩn ${normalized.hiddenCount} bài chưa đăng`
+          : `Đang hiển thị ${items.length} bài đã đăng xác thực trên Fanpage`;
+    }
 
     fpState.posts = items;
     fpState.page = 0;
@@ -314,7 +319,7 @@
       }
       wrap.classList.toggle("hidden", !willShow);
       btn.setAttribute("aria-expanded", String(willShow));
-      btn.textContent = willShow ? "Ẩn khung trực tiếp FB" : "Xem trực tiếp khung FB";
+      btn.textContent = willShow ? "Ẩn khung FB" : "Khung trực tiếp FB";
     });
   }
 
@@ -547,18 +552,16 @@
               <span>${escapeHtml(m.fullSolarLabel)} (${escapeHtml(m.lunarLabel)}) · ${escapeHtml(m.hours)}</span>
             </div>
             <div class="lunar-note">${escapeHtml(m.note)}</div>
-            <p class="lunar-tip">${escapeHtml(m.meetingTip)}</p>
             <div class="lunar-card-actions">
               <button type="button" class="btn btn-zalo-outline btn-share-market-zalo" data-market-id="${escapeHtml(m.id)}">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
                 </svg>
-                <span>Gửi vị trí &amp; giờ vào Zalo</span>
+                <span>Gửi giờ &amp; Maps qua Zalo</span>
               </button>
               <div class="lunar-sub-actions">
-                <a class="btn btn-outline" href="${escapeHtml(m.mapsUrl)}" target="_blank" rel="noopener noreferrer">Mở Maps</a>
-                <button type="button" class="btn btn-outline btn-focus-market-map" data-lat="${escapeHtml(m.lat)}" data-lng="${escapeHtml(m.lng)}">Xem bản đồ</button>
-                <button type="button" class="btn btn-outline btn-claim-market-zalo" data-market-id="${escapeHtml(m.id)}">Nhận điểm này</button>
+                <a class="btn btn-outline" href="${escapeHtml(m.mapsUrl)}" target="_blank" rel="noopener noreferrer">Mở Google Maps</a>
+                <button type="button" class="btn btn-outline btn-focus-market-map" data-lat="${escapeHtml(m.lat)}" data-lng="${escapeHtml(m.lng)}">Xem trên bản đồ</button>
               </div>
             </div>
           </article>
@@ -666,7 +669,7 @@
     }
 
     // Initialize timer, carousel, modals, fanpage section, and map immediately before remote CSV
-    startFlipClock(cfg.LOST_DATE_ISO);
+    startElapsedClock(cfg.LOST_DATE_ISO);
     global.ThoCarousel?.init();
     global.ThoModals.initModals();
     renderFanpagePosts(global.ThoSheets?.DEFAULT_FANPAGE_POSTS || []);
@@ -682,9 +685,9 @@
 
     // Apply global DA_TIM_THAY status if found
     if (stats.isFound) {
-      if (flipTimer) {
-        clearInterval(flipTimer);
-        flipTimer = null;
+      if (elapsedTimer) {
+        clearInterval(elapsedTimer);
+        elapsedTimer = null;
       }
       document.getElementById("found-banner")?.classList.remove("hidden");
       document.getElementById("flyer-found-override")?.classList.remove("hidden");

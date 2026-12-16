@@ -116,120 +116,179 @@
   const DEFAULT_FANPAGE_POSTS = [
     {
       id: "FP01",
-      ngayDang: "16/12/2026 · Tập 1",
-      loaiBai: "Series Video Reels",
+      ngayDang: "16/12/2026 · 12:54",
+      gioDangIso: "2026-12-16T12:54:00+07:00",
+      loaiBai: "Video Reels · Tập 1",
       tieuDe: "Ký ức ở nhà — Tập 1: Thỏ ơi, mở mắt chào mọi người nào",
-      tomTat: "Mỗi ngày một mẩu chuyện nhỏ về cô bé Corgi sắp tròn 8 tuổi (sinh nhật 24/12) để bà con quanh Hà Nội nhớ mặt bé kỹ hơn.",
+      tomTat: "Ở nhà sáng nào Thỏ cũng nằm cuộn trong chăn ôm chú thú bông màu cam. Bé sinh 24/12/2018 (sắp tròn 8 tuổi) — nhờ mọi người xem mặt bé và để ý giúp gia đình.",
       anhMinhHoa: "./assets/images/slides/slide-03-can-mat.jpg",
-      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Mới đăng hôm nay",
-    },
-    {
-      id: "FP02",
-      ngayDang: "16/12/2026 · Cập nhật bản đồ",
-      loaiBai: "Áp phích thực địa",
-      tieuDe: "Cập nhật 7 điểm vừa dán áp phích dọc Tam Trinh – Lĩnh Nam – Vĩnh Hưng – KĐT Vĩnh Hoàng",
-      tomTat: "Đã ghim đủ 7 tọa độ thực tế lên bản đồ tìm kiếm để mọi người theo dõi vùng đã dán áp phích và tiếp tục phủ thêm vùng trắng.",
-      anhMinhHoa: "./assets/images/slides/slide-01-luc-lac.jpg",
-      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Đã đăng",
+      lienKet: "https://www.facebook.com/reel/1095027893597160/",
+      trangThai: "Đã đăng trên Page",
+      daDang: true,
     },
     {
       id: "FP03",
       ngayDang: "15/12/2026 · 19:30",
-      loaiBai: "Bài ghim khẩn",
+      gioDangIso: "2026-12-15T19:30:00+07:00",
+      loaiBai: "Bài ghim nhận dạng",
       tieuDe: "Bạn ở quanh Thanh Nhàn – Bạch Mai – Minh Khai – Tam Trinh – Lĩnh Nam? Nhờ bạn để ý giúp bé Thỏ!",
-      tomTat: "Tổng hợp đặc điểm nhận dạng đai ngực đỏ + rọ mõm nhựa hồng nhạt cùng bản đồ vùng tìm kiếm và hotline trực 24/24 Hiếu 0348 260 064.",
+      tomTat: "Tổng hợp ảnh thực tế lúc lạc đeo đai ngực đỏ + rọ mõm nhựa hồng nhạt cùng trục tìm kiếm trọng điểm và hotline trực 24/24 Hiếu 0348 260 064.",
       anhMinhHoa: "./assets/images/poster-quang-cao.jpg",
-      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      lienKet: "https://www.facebook.com/permalink.php?story_fbid=pfbid033oxKAVFabiVoMZ72a6u5mNfTjKWGuTuJAGXxFUAm3cupAeijfXWgsyfkGJZo9ABAl&id=61597375510923",
       trangThai: "Đang ghim đầu Page",
-    },
-    {
-      id: "FP04",
-      ngayDang: "16/12/2026 · 20:00",
-      loaiBai: "Poster tổng kết",
-      tieuDe: "Báo cáo tổng kết Ngày 4 & Lịch đón Phiên chợ Bưởi sáng 17/12 (09/11 ÂL)",
-      tomTat: "Tổng kết các tuyến phố gia đình vừa rà và lịch đón chợ phiên Âm lịch kèm mã QR bản đồ để cư dân chia sẻ vào nhóm Zalo tổ dân phố.",
-      anhMinhHoa: "./assets/images/slides/slide-02-dai-do.jpg",
-      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Khung 20:00 tối",
-    },
-    {
-      id: "FP05",
-      ngayDang: "17/12/2026 · Tập 2",
-      loaiBai: "Series Video Reels",
-      tieuDe: "Ký ức ở nhà — Tập 2: Vì sao nuôi Corgi mà gia đình lại đặt tên con là Thỏ?",
-      tomTat: "Vì Thỏ mê bãi cỏ vô cùng — hễ ra bãi cỏ công viên là chạy nhảy cười tít mắt. Nếu gặp bé quanh vườn hoa hay bãi cỏ, xin đừng đuổi mà báo Hiếu.",
-      anhMinhHoa: "./assets/images/slides/slide-06-ngoai-troi.jpg",
-      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Lịch 11:45 hàng ngày",
-    },
-    {
-      id: "FP06",
-      ngayDang: "18/12/2026 · Tập 3",
-      loaiBai: "Series Video Reels",
-      tieuDe: "Ký ức ở nhà — Tập 3: Cô nàng mê bánh thưởng… và cực kỳ hợp tác khi đánh răng",
-      tomTat: "Thói quen đáng yêu ở nhà của bé Thỏ để cô chú nhớ rõ khuôn mặt sọc trắng mảnh, chấm tim trên mũi và gọi ngay Hiếu 0348 260 064 nếu đang giữ hộ bé.",
-      anhMinhHoa: "./assets/images/slides/slide-08-nu-cuoi.jpg",
-      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Chuỗi bài nhận dạng",
-    },
-    {
-      id: "FP07",
-      ngayDang: "19/12/2026 · Tập 4",
-      loaiBai: "Series Video Reels",
-      tieuDe: "Ký ức ở nhà — Tập 4: Một chiếc sofa, trăm dáng ngủ — nhận diện lưng vàng kem & đuôi cụt",
-      tomTat: "Nhấn mạnh dáng nằm thân hình lưng vàng kem đều không mảng đen, bờm trắng quanh cổ và phần đuôi cụt tròn sát dễ nhận diện chỉ trong 3 giây.",
-      anhMinhHoa: "./assets/images/slides/slide-07-dang-nam.jpg",
-      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Chuỗi bài nhận dạng",
-    },
-    {
-      id: "FP08",
-      ngayDang: "20/12/2026 · Tập 5",
-      loaiBai: "Cẩm nang 3 giây",
-      tieuDe: "3 dấu hiệu cố định trên người Thỏ để nhận ra ngay cả khi đai ngực đỏ đã bị tháo",
-      tomTat: "Hướng dẫn đối chiếu nhanh trong 3 giây: sọc trán mảnh + mũi chấm tim, lưng vàng kem đều không mảng đen, và đuôi cụt tròn sát.",
-      anhMinhHoa: "./assets/images/slides/slide-04-toan-than.jpg",
-      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Ghim đối chiếu nhanh",
-    },
-    {
-      id: "FP09",
-      ngayDang: "22/12/2026 · Tập 7",
-      loaiBai: "Nhật ký 5h sáng",
-      tieuDe: "Những cung đường rà tìm 5h sáng Trường Chinh – Tam Trinh – Lĩnh Nam & lời cảm ơn cộng đồng",
-      tomTat: "Ghi lại hành trình rà xe máy sáng sớm từ 5h của gia đình và lời cảm ơn bà con, nhóm cứu hộ đã luôn kiên nhẫn chia sẻ tin tìm Thỏ.",
-      anhMinhHoa: "./assets/images/slides/slide-05-goc-nghieng.jpg",
-      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
-      trangThai: "Hành trình tìm bé",
+      daDang: true,
     },
   ];
 
+  function hasSpecificFacebookPostUrl(rawUrl) {
+    const url = String(rawUrl || "").trim();
+    if (!url || !/^https?:\/\/([a-z0-9-]+\.)?facebook\.com\//i.test(url)) return false;
+    // Reject generic profile/page root URLs — must point to an actual published post/reel/video/photo
+    return /\/(reel|reels|videos|posts|photo)\/|permalink\.php\?[^#]*story_fbid=|story_fbid=pfbid|\/pfbid[0-9A-Za-z]+/i.test(
+      url
+    );
+  }
+
+  function parsePostTimestampMs(post) {
+    const iso = String(post.gioDangIso || "").trim();
+    if (iso) {
+      const t = Date.parse(iso);
+      if (Number.isFinite(t)) return t;
+    }
+    const label = String(post.ngayDang || "").trim();
+    const m = label.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[^\d]+(\d{1,2}):(\d{2}))?/);
+    if (m) {
+      const dd = String(m[1]).padStart(2, "0");
+      const mm = String(m[2]).padStart(2, "0");
+      const yyyy = m[3];
+      const hh = m[4] !== undefined ? String(m[4]).padStart(2, "0") : "00";
+      const min = m[5] !== undefined ? String(m[5]).padStart(2, "0") : "00";
+      const parsed = Date.parse(`${yyyy}-${mm}-${dd}T${hh}:${min}:00+07:00`);
+      if (Number.isFinite(parsed)) return parsed;
+    }
+    return NaN;
+  }
+
+  function isPublishedFanpagePost(post, verifiedState, nowMs = Date.now()) {
+    if (!post || !post.tieuDe) return false;
+    if (!post.daDang) return false;
+    if (!hasSpecificFacebookPostUrl(post.lienKet)) return false;
+
+    const statusLower = String(post.trangThai || "").toLowerCase();
+    if (
+      statusLower.includes("chưa đăng") ||
+      statusLower.includes("nháp") ||
+      statusLower.includes("dự kiến") ||
+      statusLower.includes("lên lịch")
+    ) {
+      return false;
+    }
+
+    const postTs = parsePostTimestampMs(post);
+    if (Number.isFinite(postTs) && postTs > nowMs + 60 * 1000) {
+      return false;
+    }
+
+    if (verifiedState && verifiedState.byUrl && Object.prototype.hasOwnProperty.call(verifiedState.byUrl, post.lienKet)) {
+      return Boolean(verifiedState.byUrl[post.lienKet]);
+    }
+    if (verifiedState && verifiedState.byId && Object.prototype.hasOwnProperty.call(verifiedState.byId, post.id)) {
+      return Boolean(verifiedState.byId[post.id]);
+    }
+    return true;
+  }
+
   function normalizeFanpagePost(row) {
+    const rawDaDang = row.da_dang !== undefined ? row.da_dang : "TRUE";
     return {
       id: String(row.id || "").trim(),
       ngayDang: String(row.ngay_dang || "").trim(),
+      gioDangIso: String(row.gio_dang_iso || "").trim(),
       loaiBai: String(row.loai_bai || "Bài đăng Fanpage").trim(),
       tieuDe: String(row.tieu_de || "").trim(),
       tomTat: String(row.tom_tat || "").trim(),
       anhMinhHoa: String(row.anh_minh_hoa || "./assets/images/slides/slide-01-luc-lac.jpg").trim(),
-      lienKet: String(row.lien_ket || "https://www.facebook.com/profile.php?id=61597375510923").trim(),
+      lienKet: String(row.lien_ket || "").trim(),
       trangThai: String(row.trang_thai || "Đã đăng").trim(),
+      daDang: isTruthyFlag(rawDaDang),
     };
+  }
+
+  async function fetchFanpageVerificationState(candidates, cfg) {
+    const byId = {};
+    const byUrl = {};
+    let checkedAt = "";
+    let source = "local-rules";
+
+    // 1. Snapshot verified JSON updated by check-fanpage-posts.mjs / GitHub Actions
+    try {
+      const snapResp = await fetch("./data/fanpage-verified.json", { cache: "no-store" });
+      if (snapResp.ok) {
+        const snap = await snapResp.json();
+        checkedAt = String(snap.checkedAt || "");
+        if (Array.isArray(snap.posts)) {
+          snap.posts.forEach((item) => {
+            if (item && item.id) byId[item.id] = Boolean(item.live);
+            if (item && item.url) byUrl[item.url] = Boolean(item.live);
+          });
+          source = "verified-snapshot";
+        }
+      }
+    } catch (_err) {
+      // Optional snapshot file
+    }
+
+    // 2. Real-time verification via Apps Script Web App if configured
+    const webappUrl = String((cfg && cfg.APPS_SCRIPT_WEBAPP_URL) || "").trim();
+    const urlsToCheck = candidates
+      .filter((p) => p.daDang && hasSpecificFacebookPostUrl(p.lienKet))
+      .map((p) => p.lienKet);
+
+    if (webappUrl && urlsToCheck.length > 0) {
+      try {
+        const sep = webappUrl.includes("?") ? "&" : "?";
+        const liveCheckUrl = `${webappUrl}${sep}action=check_fanpage&urls=${encodeURIComponent(urlsToCheck.join("|"))}`;
+        const resp = await fetch(liveCheckUrl, { method: "GET" });
+        if (resp.ok) {
+          const body = await resp.json();
+          if (body && body.ok && body.results) {
+            Object.keys(body.results).forEach((u) => {
+              byUrl[u] = Boolean(body.results[u] && body.results[u].live);
+            });
+            checkedAt = String(body.checkedAt || checkedAt);
+            source = "live-webapp";
+          }
+        }
+      } catch (_liveErr) {
+        // Fallback cleanly to snapshot + strict permalink/date filter
+      }
+    }
+
+    return { byId, byUrl, checkedAt, source };
   }
 
   async function loadFanpagePosts(cfg) {
     const liveUrl = cfg.CSV && cfg.CSV.FANPAGE_POSTS;
     const fallbackUrl = (cfg.FALLBACK_CSV && cfg.FALLBACK_CSV.FANPAGE_POSTS) || "./data/FanpagePosts.csv";
+    let candidates = DEFAULT_FANPAGE_POSTS;
     try {
       const url = liveUrl || fallbackUrl;
       const rows = await parseCsvUrl(url);
       const parsed = rows.map(normalizeFanpagePost).filter((p) => p.tieuDe);
-      return parsed.length > 0 ? parsed : DEFAULT_FANPAGE_POSTS;
+      if (parsed.length > 0) candidates = parsed;
     } catch (_err) {
-      return DEFAULT_FANPAGE_POSTS;
+      candidates = DEFAULT_FANPAGE_POSTS;
     }
+
+    const verifiedState = await fetchFanpageVerificationState(candidates, cfg);
+    const published = candidates.filter((p) => isPublishedFanpagePost(p, verifiedState));
+    return {
+      posts: published,
+      totalCandidates: candidates.length,
+      hiddenCount: Math.max(0, candidates.length - published.length),
+      checkedAt: verifiedState.checkedAt,
+      verifySource: verifiedState.source,
+    };
   }
 
   async function loadAllData() {
@@ -291,6 +350,8 @@
 
   global.ThoSheets = {
     DEFAULT_FANPAGE_POSTS,
+    hasSpecificFacebookPostUrl,
+    isPublishedFanpagePost,
     loadAllData,
     extractLatLng,
     parseLocaleNumber,
