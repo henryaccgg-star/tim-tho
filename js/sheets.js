@@ -113,12 +113,72 @@
     };
   }
 
+  const DEFAULT_FANPAGE_POSTS = [
+    {
+      id: "FP01",
+      ngayDang: "15/12/2026 · 19:30",
+      loaiBai: "Bài ghim khẩn",
+      tieuDe: "Bạn ở quanh Thanh Nhàn – Bạch Mai – Minh Khai – Tam Trinh – Lĩnh Nam? Nhờ bạn để ý giúp bé Thỏ!",
+      tomTat: "Tổng hợp đặc điểm nhận dạng đai ngực đỏ + rọ mõm nhựa hồng nhạt cùng bản đồ vùng tìm kiếm và hotline trực 24/24 Hiếu 0348 260 064.",
+      anhMinhHoa: "./assets/images/poster-quang-cao.jpg",
+      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      trangThai: "Đã đăng",
+    },
+    {
+      id: "FP02",
+      ngayDang: "16/12/2026 · Tập 1",
+      loaiBai: "Series Video Reels",
+      tieuDe: "Ký ức ở nhà — Tập 1: Thỏ ơi mở mắt chào mọi người nào",
+      tomTat: "Mỗi ngày một mẩu chuyện nhỏ về cô bé Corgi sắp tròn 8 tuổi (sinh nhật 24/12) để bà con quanh Hà Nội nhớ mặt bé kỹ hơn.",
+      anhMinhHoa: "./assets/images/slides/slide-03-can-mat.jpg",
+      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      trangThai: "Chuỗi bài hàng ngày",
+    },
+    {
+      id: "FP03",
+      ngayDang: "20:00 mỗi tối",
+      loaiBai: "Poster tổng kết",
+      tieuDe: "Báo cáo hành trình rà tìm từ 5h sáng & cập nhật điểm dán tờ rơi",
+      tomTat: "Tổng kết các tuyến phố gia đình vừa rà và lịch đón chợ phiên Âm lịch kèm mã QR bản đồ để cư dân chia sẻ vào nhóm Zalo tổ dân phố.",
+      anhMinhHoa: "./assets/images/slides/slide-02-dai-do.jpg",
+      lienKet: "https://www.facebook.com/profile.php?id=61597375510923",
+      trangThai: "Cập nhật 20:00",
+    },
+  ];
+
+  function normalizeFanpagePost(row) {
+    return {
+      id: String(row.id || "").trim(),
+      ngayDang: String(row.ngay_dang || "").trim(),
+      loaiBai: String(row.loai_bai || "Bài đăng Fanpage").trim(),
+      tieuDe: String(row.tieu_de || "").trim(),
+      tomTat: String(row.tom_tat || "").trim(),
+      anhMinhHoa: String(row.anh_minh_hoa || "./assets/images/slides/slide-01-luc-lac.jpg").trim(),
+      lienKet: String(row.lien_ket || "https://www.facebook.com/profile.php?id=61597375510923").trim(),
+      trangThai: String(row.trang_thai || "Đã đăng").trim(),
+    };
+  }
+
+  async function loadFanpagePosts(cfg) {
+    const liveUrl = cfg.CSV && cfg.CSV.FANPAGE_POSTS;
+    const fallbackUrl = (cfg.FALLBACK_CSV && cfg.FALLBACK_CSV.FANPAGE_POSTS) || "./data/FanpagePosts.csv";
+    try {
+      const url = liveUrl || fallbackUrl;
+      const rows = await parseCsvUrl(url);
+      const parsed = rows.map(normalizeFanpagePost).filter((p) => p.tieuDe);
+      return parsed.length > 0 ? parsed : DEFAULT_FANPAGE_POSTS;
+    } catch (_err) {
+      return DEFAULT_FANPAGE_POSTS;
+    }
+  }
+
   async function loadAllData() {
     const cfg = global.THO_CONFIG;
-    const [ptsRes, campRes, dailyRes] = await Promise.all([
+    const [ptsRes, campRes, dailyRes, fanpagePosts] = await Promise.all([
       loadTabWithFallback(cfg.CSV.POINTS, cfg.FALLBACK_CSV.POINTS, "Points"),
       loadTabWithFallback(cfg.CSV.CAMPAIGNS, cfg.FALLBACK_CSV.CAMPAIGNS, "Campaigns"),
       loadTabWithFallback(cfg.CSV.DAILY_SUMMARY, cfg.FALLBACK_CSV.DAILY_SUMMARY, "DailySummary"),
+      loadFanpagePosts(cfg),
     ]);
 
     const points = ptsRes.rows.map(normalizePoint).filter((p) => p.congKhai);
@@ -139,6 +199,7 @@
     return {
       points,
       campaigns,
+      fanpagePosts,
       daily,
       usingFallback,
       sources: {
@@ -150,6 +211,7 @@
   }
 
   global.ThoSheets = {
+    DEFAULT_FANPAGE_POSTS,
     loadAllData,
     extractLatLng,
     parseLocaleNumber,

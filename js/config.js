@@ -15,7 +15,7 @@ window.THO_CONFIG = {
     phoneRaw: "0348260064",
     phoneDisplay: "0348 260 064",
     zaloUrl: "https://zalo.me/0348260064",
-    fanpageUrl: "https://web.facebook.com/profile.php?id=61597375510923",
+    fanpageUrl: "https://www.facebook.com/profile.php?id=61597375510923",
     fanpageName: "Tìm chó Corgi Thỏ - Hà Nội",
   },
   PUBLIC_SHEET_ID: "1CxqcWEOBQz7gh75sUqUKOH-vCKirrMPrw_LqwNlA0Jc",
@@ -26,11 +26,13 @@ window.THO_CONFIG = {
       "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0W75daPnjVnSuPv7hX1-0bEVEbnofcs6yz47wAPhdCaQYiEOLec0XHwXEf1skzNJeQqrYtwIrBe6J/pub?gid=1399514559&single=true&output=csv",
     DAILY_SUMMARY:
       "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0W75daPnjVnSuPv7hX1-0bEVEbnofcs6yz47wAPhdCaQYiEOLec0XHwXEf1skzNJeQqrYtwIrBe6J/pub?gid=1886860060&single=true&output=csv",
+    FANPAGE_POSTS: "",
   },
   FALLBACK_CSV: {
     POINTS: "./data/Points.csv",
     CAMPAIGNS: "./data/Campaigns.csv",
     DAILY_SUMMARY: "./data/DailySummary.csv",
+    FANPAGE_POSTS: "./data/FanpagePosts.csv",
   },
   /**
    * Sau khi Deploy Google Apps Script Web App theo google-backend/SETUP-BACKEND.md,

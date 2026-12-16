@@ -116,6 +116,19 @@
     document.getElementById("btn-print-flyer")?.addEventListener("click", () => {
       window.print();
     });
+
+    const togglePosterBtn = document.getElementById("btn-toggle-ad-poster");
+    const stdSheet = document.getElementById("flyer-standard-sheet");
+    const adSheet = document.getElementById("flyer-ad-poster-sheet");
+    togglePosterBtn?.addEventListener("click", () => {
+      if (!stdSheet || !adSheet) return;
+      const showAd = adSheet.classList.contains("hidden");
+      adSheet.classList.toggle("hidden", !showAd);
+      stdSheet.classList.toggle("hidden", showAd);
+      togglePosterBtn.textContent = showAd
+        ? "Chuyển sang mẫu Tờ rơi 2 ảnh + QR"
+        : "Chuyển sang mẫu Poster Quảng cáo";
+    });
   }
 
   global.ThoPoster = { renderPosterAndFlyer };

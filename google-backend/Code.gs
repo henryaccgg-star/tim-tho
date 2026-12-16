@@ -12,6 +12,7 @@
 
 const PUBLIC_SHEET_ID = "1CxqcWEOBQz7gh75sUqUKOH-vCKirrMPrw_LqwNlA0Jc";
 const PRIVATE_SHEET_ID = "18R55fPKaIUufz8Guq4uCn_Km6klE0N_aVM_dAtaz14o";
+const DRIVE_PROJECT_FOLDER_ID = "1SLV-2jkRrn-tff-xh2QO9lnNhCnjV2vK";
 const FANPAGE_INBOX_URL = "https://business.facebook.com/latest/inbox/all?asset_id=1541087015753219";
 
 function getProp_(key, fallbackVal) {
@@ -104,8 +105,47 @@ function handlePrivateNegotiation_(data) {
   return jsonOut_({ ok: true, code: code });
 }
 
+function saveSightingImagesToDrive_(code, images) {
+  if (!Array.isArray(images) || images.length === 0) {
+    return { count: 0, urls: [], firstImage: null };
+  }
+  const safeImages = images.slice(0, 6);
+  const urls = [];
+  let firstImage = null;
+  let targetFolder = null;
+
+  try {
+    const parent = DriveApp.getFolderById(DRIVE_PROJECT_FOLDER_ID);
+    const it = parent.getFoldersByName("Anh_Nguoi_Dan_Bao_Tin");
+    targetFolder = it.hasNext() ? it.next() : parent.createFolder("Anh_Nguoi_Dan_Bao_Tin");
+  } catch (_err) {
+    targetFolder = DriveApp.getRootFolder();
+  }
+
+  safeImages.forEach(function (item, idx) {
+    if (!item || !item.dataBase64) return;
+    try {
+      const mime = String(item.mimeType || "image/jpeg");
+      const rawName = String(item.name || "anh-" + (idx + 1) + ".jpg").replace(/[^a-zA-Z0-9._-]/g, "_");
+      const fileName = code + "_" + (idx + 1) + "_" + rawName;
+      const bytes = Utilities.base64Decode(String(item.dataBase64));
+      const blob = Utilities.newBlob(bytes, mime, fileName);
+      const file = targetFolder.createFile(blob);
+      try {
+        file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      } catch (_shareErr) {}
+      urls.push(file.getUrl());
+      if (!firstImage) {
+        firstImage = { mimeType: mime, dataBase64: String(item.dataBase64) };
+      }
+    } catch (_fileErr) {}
+  });
+
+  return { count: urls.length, urls: urls, firstImage: firstImage };
+}
+
 /**
- * Flow 1: Tin cộng đồng vừa thấy Thỏ gửi kèm GPS -> Lưu Sheet Private chờ duyệt + Bắn Zalo ngay.
+ * Flow 1: Tin cộng đồng vừa thấy Thỏ gửi kèm GPS & nhiều ảnh -> Lưu Drive + Sheet Private + Bắn Zalo ngay.
  */
 function handleSightingGps_(data) {
   const ss = SpreadsheetApp.openById(PRIVATE_SHEET_ID);
@@ -116,6 +156,7 @@ function handleSightingGps_(data) {
   const lat = String(data.lat || "").trim();
   const lng = String(data.lng || "").trim();
   const mapsUrl = lat && lng ? "https://www.google.com/maps?q=" + lat + "," + lng : "(Chưa có tọa độ)";
+  const media = saveSightingImagesToDrive_(code, data.images);
 
   const summaryInput = [
     "Tình trạng: " + (data.tinh_trang || ""),
@@ -123,9 +164,11 @@ function handleSightingGps_(data) {
     "Địa điểm / Hướng chạy: " + (data.huong_di_chuyen || ""),
     "SĐT người báo: " + (data.sdt_nguoi_bao || ""),
     "Mô tả thêm: " + (data.mo_ta_them || ""),
+    "Ảnh đính kèm: " + media.count + " ảnh",
   ].join("\n");
 
-  const ai = triageWithGemini_("WEBSITE - BÁO VỊ TRÍ GPS", summaryInput);
+  const ai = triageWithGemini_("WEBSITE - BÁO VỊ TRÍ GPS", summaryInput, media.firstImage);
+  const photoCell = media.urls.length > 0 ? media.count + " ảnh: " + media.urls.join(" | ") : "";
 
   sh.appendRow([
     ts,
@@ -139,9 +182,10 @@ function handleSightingGps_(data) {
     data.mo_ta_them || "",
     ai.muc_khan + " | " + ai.tom_tat_1_dong,
     "Chờ duyệt công khai",
+    photoCell,
   ]);
 
-  const zaloMsg = [
+  const lines = [
     "🚨 [" + code + "] BÁO VỊ TRÍ VỪA THẤY THỎ!",
     "🕒 " + ts,
     "• Đánh giá AI: " + ai.muc_khan + " — " + ai.tom_tat_1_dong,
@@ -150,10 +194,13 @@ function handleSightingGps_(data) {
     "• Hướng chạy / Điểm: " + (data.huong_di_chuyen || ""),
     "• SĐT người báo: " + (data.sdt_nguoi_bao || "(Không để lại)"),
     "• Mô tả: " + (data.mo_ta_them || "(Không ghi)"),
-  ].join("\n");
+  ];
+  if (media.urls.length > 0) {
+    lines.push("📸 Ảnh đính kèm (" + media.urls.length + " ảnh): " + media.urls.join(" | "));
+  }
 
-  sendZaloHagent_(zaloMsg);
-  return jsonOut_({ ok: true, code: code });
+  sendZaloHagent_(lines.join("\n"));
+  return jsonOut_({ ok: true, code: code, uploadedImages: media.urls.length });
 }
 
 /**
@@ -246,7 +293,7 @@ function scanFanpageGmailToZalo() {
  * Gọi Gemini 2.5 Flash Free Tier (Google AI Studio) để phân loại khẩn cấp & chống lừa đảo.
  * Nếu chưa cấu hình GEMINI_API_KEY vẫn trả về fallback sạch để không bao giờ mất tin báo.
  */
-function triageWithGemini_(sourceLabel, rawText) {
+function triageWithGemini_(sourceLabel, rawText, optionalImage) {
   const fallback = {
     muc_khan: "🟠 CẦN HIẾU KIỂM TRA NGAY",
     tom_tat_1_dong: rawText.slice(0, 120),
@@ -259,7 +306,7 @@ function triageWithGemini_(sourceLabel, rawText) {
 
   const prompt = [
     "Bạn là trợ lý điều phối khẩn cấp tìm bé chó Pembroke Welsh Corgi tên Thỏ (cái, 7-8 tuổi, mất tại Hà Nội 13/12/2026).",
-    "Hãy phân tích tin nhắn từ [" + sourceLabel + "] dưới đây và CHỈ trả về JSON hợp lệ với đúng 4 key:",
+    "Hãy phân tích tin nhắn từ [" + sourceLabel + "] dưới đây (và ảnh đính kèm nếu có) rồi CHỈ trả về JSON hợp lệ với đúng 4 key:",
     '{ "muc_khan": "🔴 ĐANG GIỮ CHÓ / HẬU TẠ" | "🟠 VỪA THẤY CÓ VỊ TRÍ" | "⚠️ NGHI CÒ ĐÒI CỌC LỪA ĐẢO" | "🔵 THÔNG TIN KHÁC",',
     '  "tom_tat_1_dong": "tóm tắt ngắn gọn dưới 20 từ",',
     '  "nghi_van_lua_dao": "nêu rõ dấu hiệu nếu đòi chuyển khoản/cọc trước hoặc không dám video call, nếu bình thường ghi Bình thường (vẫn cần Video Call 15s)",',
@@ -269,6 +316,16 @@ function triageWithGemini_(sourceLabel, rawText) {
     rawText,
   ].join("\n");
 
+  const parts = [{ text: prompt }];
+  if (optionalImage && optionalImage.dataBase64) {
+    parts.push({
+      inlineData: {
+        mimeType: optionalImage.mimeType || "image/jpeg",
+        data: optionalImage.dataBase64,
+      },
+    });
+  }
+
   try {
     const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
     const resp = UrlFetchApp.fetch(url, {
@@ -276,7 +333,7 @@ function triageWithGemini_(sourceLabel, rawText) {
       contentType: "application/json",
       muteHttpExceptions: true,
       payload: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
+        contents: [{ parts: parts }],
         generationConfig: { responseMimeType: "application/json" },
       }),
     });

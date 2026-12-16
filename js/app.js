@@ -3,6 +3,132 @@
  * computes KPI counters, handles global DA_TIM_THAY status, and initializes Leaflet/UI.
  */
 (function (global) {
+  let flipTimer = null;
+
+  function pad2(n) {
+    return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+  }
+
+  function setFlipDigit(id, nextStr) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.textContent !== nextStr) {
+      el.textContent = nextStr;
+      const card = el.closest(".flip-card");
+      if (card) {
+        card.classList.remove("is-flipping");
+        void card.offsetWidth;
+        card.classList.add("is-flipping");
+      }
+    }
+  }
+
+  function updateFlipClock(lostTimeMs) {
+    const diffMs = Math.max(0, Date.now() - lostTimeMs);
+    const totalSecs = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSecs / 86400);
+    const hours = Math.floor((totalSecs % 86400) / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+
+    setFlipDigit("flip-days", pad2(days));
+    setFlipDigit("flip-hours", pad2(hours));
+    setFlipDigit("flip-mins", pad2(mins));
+    setFlipDigit("flip-secs", pad2(secs));
+
+    const mastDay = document.getElementById("mast-day");
+    if (mastDay) {
+      mastDay.textContent = `NGÀY ${days + 1}`;
+    }
+  }
+
+  function startFlipClock(lostDateIso) {
+    if (flipTimer) {
+      clearInterval(flipTimer);
+      flipTimer = null;
+    }
+    const lostTimeMs = new Date(lostDateIso).getTime();
+    if (!Number.isFinite(lostTimeMs)) return;
+    updateFlipClock(lostTimeMs);
+    flipTimer = setInterval(() => updateFlipClock(lostTimeMs), 1000);
+  }
+
+  function renderFanpagePosts(posts) {
+    const container = document.getElementById("fanpage-posts-list");
+    if (!container) return;
+    const cfg = global.THO_CONFIG;
+    const items = Array.isArray(posts) && posts.length > 0
+      ? posts
+      : global.ThoSheets?.DEFAULT_FANPAGE_POSTS || [];
+
+    container.innerHTML = items
+      .map((p) => {
+        const postUrl = escapeHtml(p.lienKet || cfg.CONTACT.fanpageUrl);
+        return `
+          <article class="fp-post-card">
+            <img class="fp-post-thumb" src="${escapeHtml(p.anhMinhHoa)}" alt="${escapeHtml(p.tieuDe)}" loading="lazy" />
+            <div class="fp-post-body">
+              <div class="fp-post-meta">
+                <span class="fp-post-badge">${escapeHtml(p.loaiBai)}</span>
+                <span>${escapeHtml(p.ngayDang)} · ${escapeHtml(p.trangThai)}</span>
+              </div>
+              <h4 class="fp-post-title">${escapeHtml(p.tieuDe)}</h4>
+              <p class="fp-post-desc">${escapeHtml(p.tomTat)}</p>
+              <div class="fp-post-actions">
+                <a class="btn btn-primary" href="${postUrl}" target="_blank" rel="noopener noreferrer">Xem bài trên Page</a>
+                <button class="btn btn-outline btn-share-fp" type="button" data-title="${escapeHtml(p.tieuDe)}" data-url="${postUrl}">Chia sẻ giúp</button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    container.querySelectorAll(".btn-share-fp").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const title = btn.dataset.title || "Tìm bé Corgi Thỏ - Hà Nội";
+        const shareUrl = btn.dataset.url || cfg.CONTACT.fanpageUrl;
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title,
+              text: `${title} — Gọi/Zalo Hiếu: ${cfg.CONTACT.phoneDisplay}`,
+              url: shareUrl,
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        window.open(
+          `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      });
+    });
+  }
+
+  function wireFbEmbedToggle() {
+    const btn = document.getElementById("btn-toggle-fb-embed");
+    const wrap = document.getElementById("fb-embed-wrap");
+    if (!btn || !wrap) return;
+    const cfg = global.THO_CONFIG;
+    let loaded = false;
+
+    btn.addEventListener("click", () => {
+      const willShow = wrap.classList.contains("hidden");
+      if (willShow && !loaded) {
+        loaded = true;
+        const pageHref = encodeURIComponent(cfg.CONTACT.fanpageUrl);
+        wrap.innerHTML = `<iframe title="Fanpage Tìm chó Corgi Thỏ - Hà Nội" src="https://www.facebook.com/plugins/page.php?href=${pageHref}&tabs=timeline&width=500&height=520&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>`;
+      }
+      wrap.classList.toggle("hidden", !willShow);
+      btn.setAttribute("aria-expanded", String(willShow));
+      btn.textContent = willShow ? "Ẩn khung trực tiếp FB" : "Xem trực tiếp khung FB";
+    });
+  }
+
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -174,9 +300,12 @@
       renderLunarMarkets();
     }
 
-    // Initialize carousel, modals, and map immediately before awaiting remote CSV
+    // Initialize timer, carousel, modals, fanpage section, and map immediately before remote CSV
+    startFlipClock(cfg.LOST_DATE_ISO);
     global.ThoCarousel?.init();
     global.ThoModals.initModals();
+    renderFanpagePosts(global.ThoSheets?.DEFAULT_FANPAGE_POSTS || []);
+    wireFbEmbedToggle();
 
     if (mode === "default" || mode === "team") {
       global.ThoMap.init("map", cfg.LOST_CENTER.lat, cfg.LOST_CENTER.lng);
@@ -188,13 +317,13 @@
 
     // Apply global DA_TIM_THAY status if found
     if (stats.isFound) {
+      if (flipTimer) {
+        clearInterval(flipTimer);
+        flipTimer = null;
+      }
       document.getElementById("found-banner")?.classList.remove("hidden");
       document.getElementById("flyer-found-override")?.classList.remove("hidden");
     }
-
-    // Update masthead day counter
-    const mastDay = document.getElementById("mast-day");
-    if (mastDay) mastDay.textContent = `NGÀY ${stats.daysLost}`;
 
     // Populate KPIs
     const kpiDays = document.getElementById("kpi-days");
@@ -209,8 +338,6 @@
     if (kpiShops) kpiShops.textContent = stats.shopsDisplay;
     const kpiCamp = document.getElementById("kpi-campaigns");
     if (kpiCamp) kpiCamp.textContent = String(stats.campaignsCount);
-    const kpiScanned = document.getElementById("kpi-scanned");
-    if (kpiScanned) kpiScanned.textContent = stats.scannedDisplay;
 
     const srcNote = document.getElementById("data-source-note");
     if (srcNote) {
@@ -221,6 +348,7 @@
 
     if (mode === "default" || mode === "team") {
       global.ThoMap.renderPoints(data.points);
+      renderFanpagePosts(data.fanpagePosts);
       renderCampaigns(data.campaigns);
       renderTimeline(data.points);
 

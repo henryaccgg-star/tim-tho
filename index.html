@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Tìm bé Corgi Thỏ · Hà Nội (Hiếu 0348 260 064)</title>
   <meta name="description" content="Bản đồ tìm bé Pembroke Welsh Corgi tên Thỏ thất lạc lúc 11:00 ngày 13/12/2026 tại Công viên Võ Thị Sáu, Thanh Nhàn, Hà Nội. Đeo đai ngực đỏ và rọ mõm nhựa." />
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/png" href="./assets/images/tho-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" />
@@ -27,27 +27,31 @@
   <div id="default-view">
     <header class="nav-mast no-print">
       <div class="container mast-inner">
-        <div class="mast-mascot-wrap" aria-hidden="true">
-          <svg class="mast-mascot-svg" viewBox="0 0 80 80" fill="none">
-            <path d="M16 40L10 12C9.4 9.5 12.2 7.8 14.3 9.2L31 21Z" class="svg-fur" />
-            <path d="M18.5 34L14 15L26 23Z" class="svg-ear-pink" />
-            <path d="M64 40L70 12C70.6 9.5 67.8 7.8 65.7 9.2L49 21Z" class="svg-fur" />
-            <path d="M61.5 34L66 15L54 23Z" class="svg-ear-pink" />
-            <ellipse cx="40" cy="46" rx="25" ry="22" class="svg-fur" />
-            <path d="M35.5 24C37.5 23.7 42.5 23.7 44.5 24L42.5 46H37.5Z" class="svg-cream" />
-            <path d="M17 50C17 44 26 42 40 42C54 42 63 44 63 50C63 61 53 68 40 68C27 68 17 61 17 50Z" class="svg-cream" />
-            <circle cx="29" cy="43" r="3.4" class="svg-nose" />
-            <circle cx="51" cy="43" r="3.4" class="svg-nose" />
-            <circle cx="30" cy="41.8" r="1.2" class="svg-cream" />
-            <circle cx="52" cy="41.8" r="1.2" class="svg-cream" />
-            <path d="M35.5 50.5C35.5 48.2 44.5 48.2 44.5 50.5C44.5 52.8 41.5 55.2 40 55.2C38.5 55.2 35.5 52.8 35.5 50.5Z" class="svg-nose" />
-            <path d="M34 57.5C36 60 38.5 60 40 58C41.5 60 44 60 46 57.5" class="svg-stroke" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M25 65.5C30 69 50 69 55 65.5" class="svg-collar" stroke-width="4.5" stroke-linecap="round" />
-            <rect x="26" y="64" width="28" height="5" rx="2.5" class="svg-collar" />
-            <circle cx="40" cy="69" r="3" class="svg-fur-deep" />
-          </svg>
+        <div class="mast-mascot-wrap">
+          <img class="mast-logo-img" src="./assets/images/tho-logo.png" width="88" height="88" fetchpriority="high" alt="Logo bé Corgi Thỏ" />
         </div>
-        <p class="mast-line">HÀ NỘI · <span id="mast-day">NGÀY 4</span> · TÌM KIẾM KHẨN CẤP</p>
+        <p class="mast-line">HÀ NỘI · TÌM KIẾM · <span id="mast-day">NGÀY 4</span></p>
+        <div id="tho-flip-clock" class="flip-clock tnum" role="timer" aria-live="off" aria-label="Thời gian bé Thỏ đã đi lạc">
+          <div class="flip-unit">
+            <div class="flip-card" data-unit="days"><span id="flip-days" class="flip-val">03</span></div>
+            <span class="flip-lbl">Ngày</span>
+          </div>
+          <span class="flip-sep" aria-hidden="true">:</span>
+          <div class="flip-unit">
+            <div class="flip-card" data-unit="hours"><span id="flip-hours" class="flip-val">01</span></div>
+            <span class="flip-lbl">Giờ</span>
+          </div>
+          <span class="flip-sep" aria-hidden="true">:</span>
+          <div class="flip-unit">
+            <div class="flip-card" data-unit="mins"><span id="flip-mins" class="flip-val">36</span></div>
+            <span class="flip-lbl">Phút</span>
+          </div>
+          <span class="flip-sep" aria-hidden="true">:</span>
+          <div class="flip-unit">
+            <div class="flip-card" data-unit="secs"><span id="flip-secs" class="flip-val">00</span></div>
+            <span class="flip-lbl">Giây</span>
+          </div>
+        </div>
         <h1 class="mast-name">Tìm Bé Corgi Thỏ</h1>
         <p class="mast-sub">Lạc lúc 11:00 ngày 13/12/2026 tại Công viên Võ Thị Sáu, Thanh Nhàn</p>
         <nav class="mast-nav" aria-label="Điều hướng chính">
@@ -414,11 +418,6 @@
             <strong id="kpi-shops" class="stat-val">—</strong>
             <span class="stat-sub">Điểm cố định &amp; chợ phiên ÂL</span>
           </div>
-          <div class="stat-cell">
-            <span class="stat-label">Bài FB đã rà</span>
-            <strong id="kpi-scanned" class="stat-val">261+</strong>
-            <span class="stat-sub">Hội nhóm &amp; cứu trợ HN</span>
-          </div>
         </div>
         <p id="data-source-note" class="data-note">Đang đồng bộ Google Sheets...</p>
 
@@ -457,6 +456,24 @@
           </p>
         </div>
 
+        <section class="fanpage-sheet" aria-label="Các bài đăng trên Fanpage Tìm chó Corgi Thỏ">
+          <div class="sheet-head">
+            <div class="fanpage-head-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+              <h3>Các bài đăng trên Fanpage Tìm chó Corgi Thỏ</h3>
+            </div>
+            <div class="fanpage-head-actions">
+              <a href="https://www.facebook.com/profile.php?id=61597375510923" target="_blank" rel="noopener noreferrer" class="btn btn-zalo-outline">Mở Fanpage FB</a>
+              <button id="btn-toggle-fb-embed" class="btn btn-outline" type="button" aria-expanded="false">Xem trực tiếp khung FB</button>
+            </div>
+          </div>
+
+          <div id="fb-embed-wrap" class="fb-embed-box hidden"></div>
+          <div id="fanpage-posts-list" class="fanpage-posts-grid"></div>
+        </section>
+
         <div class="coord-grid">
           <div class="timeline-sheet">
             <div class="sheet-head">
@@ -468,7 +485,7 @@
           <div class="campaign-sheet">
             <div class="sheet-head">
               <h3>Chiến dịch đang triển khai</h3>
-              <a href="https://web.facebook.com/profile.php?id=61597375510923" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Mở Fanpage</a>
+              <a href="https://www.facebook.com/profile.php?id=61597375510923" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Mở Fanpage</a>
             </div>
             <div id="campaigns-list" class="campaign-list"></div>
           </div>
@@ -514,16 +531,8 @@
           </div>
 
           <form id="form-gps" class="report-form" novalidate>
-            <div class="coord-inputs">
-              <div class="field">
-                <label class="field-label" for="gps-lat">Vĩ độ (Lat)</label>
-                <input id="gps-lat" class="field-input tnum" inputmode="decimal" placeholder="VD: 21.0045" />
-              </div>
-              <div class="field">
-                <label class="field-label" for="gps-lng">Kinh độ (Lng)</label>
-                <input id="gps-lng" class="field-input tnum" inputmode="decimal" placeholder="VD: 105.8561" />
-              </div>
-            </div>
+            <input id="gps-lat" type="hidden" value="" />
+            <input id="gps-lng" type="hidden" value="" />
 
             <div class="field">
               <label class="field-label" for="gps-state">Tình trạng lúc thấy bé</label>
@@ -549,6 +558,25 @@
             <div class="field">
               <label class="field-label" for="gps-note">Ghi chú thêm</label>
               <textarea id="gps-note" class="field-input" rows="2" placeholder="VD: Bé vẫn đeo đai đỏ…"></textarea>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Đính kèm ảnh vừa chụp (chọn được nhiều ảnh)</span>
+              <div class="photo-attach-box">
+                <input id="gps-photos" class="sr-only" type="file" accept="image/*" multiple />
+                <label for="gps-photos" class="photo-picker-btn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" />
+                    <circle cx="12" cy="13" r="3.5" />
+                  </svg>
+                  <span class="photo-picker-copy">
+                    <strong>Chạm để chọn hoặc chụp nhiều ảnh</strong>
+                    <small>Tối đa 6 ảnh · Tự động nén nhẹ để gửi nhanh qua 4G</small>
+                  </span>
+                </label>
+                <div id="gps-photos-meta" class="photo-preview-meta hidden" aria-live="polite"></div>
+                <div id="gps-photos-preview" class="photo-preview-grid hidden"></div>
+              </div>
             </div>
 
             <button id="btn-submit-gps" type="submit" class="btn btn-primary btn-lg">
@@ -679,10 +707,11 @@
   <div id="flyer-view" class="hidden">
     <div class="mode-toolbar no-print">
       <button id="btn-print-flyer" class="btn btn-primary" type="button">In tờ rơi A4 (Cmd+P)</button>
+      <button id="btn-toggle-ad-poster" class="btn btn-zalo" type="button">Chuyển sang mẫu Poster Quảng cáo</button>
       <a href="?" class="btn btn-outline">Quay lại bản đồ</a>
     </div>
 
-    <div class="flyer-sheet">
+    <div id="flyer-standard-sheet" class="flyer-sheet">
       <div id="flyer-found-override" class="found-banner hidden">
         <h2>ĐÃ TÌM THẤY BÉ THỎ — XIN CẢM ƠN BÀ CON!</h2>
       </div>
@@ -717,6 +746,10 @@
           <div id="flyer-qr"></div>
         </div>
       </div>
+    </div>
+
+    <div id="flyer-ad-poster-sheet" class="flyer-ad-sheet hidden">
+      <img src="./assets/images/poster-quang-cao.jpg" alt="Poster quảng cáo tìm bé Corgi Thỏ (Hiếu 0348 260 064)" />
     </div>
   </div>
 
